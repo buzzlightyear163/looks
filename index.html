@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Looks · Designbibliotek</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0b'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23e8ff59'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0b;
+    --panel: #111113;
+    --line: #1f1f23;
+    --line-hi: #34343a;
+    --text: #ededee;
+    --muted: #8b8b92;
+    --dim: #5c5c63;
+    --accent: #e8ff59;
+    --radius: 14px;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.5;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 28px; }
+
+  /* Header */
+  header { padding: 56px 0 28px; border-bottom: 1px solid var(--line); }
+  .eyebrow {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--muted);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+  .title-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-top: 18px; flex-wrap: wrap; }
+  h1 { font-size: clamp(56px, 9vw, 120px); font-weight: 600; letter-spacing: -0.045em; line-height: .9; }
+  h1 sup { font-family: var(--mono); font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--muted); vertical-align: top; margin-left: 10px; position: relative; top: 14px; }
+  .lede { color: var(--muted); max-width: 380px; font-size: 14px; }
+
+  /* Filters */
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; padding: 22px 0; }
+  .chip {
+    font-family: var(--mono); font-size: 12px; color: var(--muted);
+    border: 1px solid var(--line); border-radius: 999px; padding: 6px 13px;
+    background: transparent; cursor: pointer; transition: border-color .15s, color .15s;
+  }
+  .chip:hover { color: var(--text); border-color: var(--line-hi); }
+  .chip[aria-pressed="true"] { color: var(--bg); background: var(--text); border-color: var(--text); }
+
+  /* Grid */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 20px; padding-bottom: 72px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; display: flex; flex-direction: column; transition: border-color .2s, transform .2s;
+  }
+  .card:hover { border-color: var(--line-hi); transform: translateY(-2px); }
+  .preview { aspect-ratio: 16 / 10; position: relative; overflow: hidden; border-bottom: 1px solid var(--line); background: #0d0d0f; }
+  .preview img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: transform .5s ease; }
+  .card:hover .preview img { transform: scale(1.03); }
+  .preview .fallback { position: absolute; inset: 0; }
+  .num { position: absolute; top: 12px; left: 12px; font-family: var(--mono); font-size: 11px; color: var(--text); background: rgba(10,10,11,.72); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,.08); border-radius: 6px; padding: 3px 7px; }
+  .meta { padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .meta h2 { font-size: 19px; font-weight: 600; letter-spacing: -0.015em; }
+  .meta p { color: var(--muted); font-size: 14px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: auto; }
+  .swatches { display: flex; }
+  .swatch { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--panel); margin-left: -5px; box-shadow: 0 0 0 1px rgba(255,255,255,.14); }
+  .swatch:first-child { margin-left: 0; }
+  .fonts { font-family: var(--mono); font-size: 11px; color: var(--dim); }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag { font-family: var(--mono); font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px; }
+  .links { display: flex; gap: 8px; border-top: 1px solid var(--line); padding: 12px 18px; }
+  .btn { font-family: var(--mono); font-size: 12px; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line); color: var(--muted); transition: all .15s; }
+  .btn:hover { color: var(--text); border-color: var(--line-hi); }
+  .btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .btn.primary:hover { background: #fff; }
+
+  /* Empty */
+  .empty {
+    grid-column: 1 / -1; border: 1px dashed var(--line-hi); border-radius: var(--radius);
+    padding: 64px 28px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px;
+  }
+  .empty h2 { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
+  .empty p { color: var(--muted); max-width: 440px; }
+  .steps { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 14px; }
+  .step { font-family: var(--mono); font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; text-align: left; min-width: 170px; }
+  .step b { display: block; color: var(--text); font-weight: 500; margin-bottom: 2px; }
+  .step i { font-style: normal; color: var(--accent); }
+
+  footer { border-top: 1px solid var(--line); padding: 22px 0 40px; font-family: var(--mono); font-size: 11px; color: var(--dim); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 0 18px; }
+    header { padding-top: 36px; }
+    .grid { grid-template-columns: 1fr; }
+    .step { min-width: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow"><span class="dot"></span>Liams designbibliotek</div>
+      <div class="title-row">
+        <h1>Looks<sup id="count">00</sup></h1>
+        <p class="lede">Färdiga looks till nya coins: sajt, pfp, banner och launch-bild i samma stil. Välj en look, byt namn och data, så är coinen klar.</p>
+      </div>
+    </header>
+
+    <nav class="filters" id="filters" aria-label="Filtrera på kategori"></nav>
+    <main class="grid" id="grid"></main>
+
+    <footer>
+      <span>Regel: en ny look får inte likna någon som redan finns här.</span>
+      <a href="https://github.com/buzzlightyear163/looks" target="_blank" rel="noopener">github.com/buzzlightyear163/looks ↗</a>
+    </footer>
+  </div>
+
+<script>
+(function () {
+  var grid = document.getElementById('grid');
+  var filters = document.getElementById('filters');
+  var countEl = document.getElementById('count');
+  var REPO = 'https://github.com/buzzlightyear163/looks/blob/main/';
+  var looks = [];
+  var active = 'Alla';
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+
+  function fallback(colors) {
+    var c = (colors && colors.length) ? colors : ['#1a1a1d', '#0d0d0f'];
+    var a = c[0], b = c[1] || c[0], d = c[2] || b;
+    return '<div class="fallback" style="background:radial-gradient(120% 90% at 20% 10%,' + esc(b) + ' 0%,transparent 55%),radial-gradient(90% 80% at 90% 90%,' + esc(d) + ' 0%,transparent 60%),' + esc(a) + '"></div>';
+  }
+
+  function card(l, i) {
+    var img = l.preview
+      ? '<img src="' + esc(l.preview) + '" alt="' + esc(l.name) + '" loading="lazy" onerror="this.remove()">'
+      : '';
+    var sw = (l.colors || []).slice(0, 5).map(function (c) {
+      return '<span class="swatch" style="background:' + esc(c) + '" title="' + esc(c) + '"></span>';
+    }).join('');
+    var tags = (l.fitsFor || []).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('');
+    var links = '';
+    if (l.demo) links += '<a class="btn primary" href="' + esc(l.demo) + '" target="_blank" rel="noopener">Öppna demo ↗</a>';
+    links += '<a class="btn" href="' + REPO + 'looks/' + esc(l.slug) + '/recept.md" target="_blank" rel="noopener">Recept</a>';
+    if (l.reference) links += '<a class="btn" href="' + esc(l.reference) + '" target="_blank" rel="noopener">Förebild</a>';
+
+    return '<article class="card">' +
+      '<div class="preview">' + fallback(l.colors) + img + '<span class="num">' + pad(i + 1) + '</span></div>' +
+      '<div class="meta">' +
+        '<h2>' + esc(l.name) + '</h2>' +
+        '<p>' + esc(l.summary) + '</p>' +
+        (tags ? '<div class="tags">' + tags + '</div>' : '') +
+        '<div class="row"><div class="swatches">' + sw + '</div><span class="fonts">' + esc((l.fonts || []).join(' · ')) + '</span></div>' +
+      '</div>' +
+      '<div class="links">' + links + '</div>' +
+    '</article>';
+  }
+
+  function empty() {
+    return '<div class="empty">' +
+      '<h2>Biblioteket är tomt än</h2>' +
+      '<p>Första looken byggs i Designlabbet. När Liam är nöjd med den hamnar den här, med demo, grafik och recept.</p>' +
+      '<div class="steps">' +
+        '<div class="step"><i>01</i><b>Förebild</b>En sajt Liam gillar</div>' +
+        '<div class="step"><i>02</i><b>Första skärmen</b>Ändra tills den sitter</div>' +
+        '<div class="step"><i>03</i><b>Demo och grafik</b>Påhittad coin, mobil först</div>' +
+        '<div class="step"><i>04</i><b>In i biblioteket</b>Redo för nästa launch</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function renderFilters() {
+    var cats = ['Alla'];
+    looks.forEach(function (l) { (l.fitsFor || []).forEach(function (t) { if (cats.indexOf(t) < 0) cats.push(t); }); });
+    if (cats.length < 2) { filters.innerHTML = ''; return; }
+    filters.innerHTML = cats.map(function (c) {
+      return '<button class="chip" aria-pressed="' + (c === active) + '" data-cat="' + esc(c) + '">' + esc(c) + '</button>';
+    }).join('');
+  }
+
+  function render() {
+    countEl.textContent = pad(looks.length);
+    renderFilters();
+    var list = looks.map(function (l, i) { return { l: l, i: i }; }).filter(function (x) {
+      return active === 'Alla' || (x.l.fitsFor || []).indexOf(active) >= 0;
+    });
+    grid.innerHTML = list.length ? list.map(function (x) { return card(x.l, x.i); }).join('') : empty();
+  }
+
+  filters.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-cat]');
+    if (!b) return;
+    active = b.getAttribute('data-cat');
+    render();
+  });
+
+  fetch('looks.json', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) { looks = (d && d.looks) || []; render(); })
+    .catch(function () { looks = []; render(); });
+})();
+</script>
+</body>
+</html>
