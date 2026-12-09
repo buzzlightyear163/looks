@@ -24,6 +24,32 @@
       "demo": "looks/organic/demo/",
       "preview": "looks/organic/preview.png",
       "added": "2026-12-08"
+    },
+    {
+      "slug": "wrapped",
+      "name": "Trench Wrapped",
+      "summary": "Spotify Wrapped för trenchers på papper: krämvit botten, svart text, en ultramarin accent och en story-spelare med tio 9:16-kort som är gjorda för att postas.",
+      "fitsFor": [
+        "checker",
+        "wallet-recap",
+        "verktyg"
+      ],
+      "reference": "",
+      "fonts": [
+        "Unbounded",
+        "Hanken Grotesk",
+        "Spline Sans Mono"
+      ],
+      "colors": [
+        "#F1ECE2",
+        "#FAF7F0",
+        "#100E0B",
+        "#2B36F0",
+        "#6E6556"
+      ],
+      "demo": "looks/wrapped/demo/",
+      "preview": "looks/wrapped/preview.png",
+      "added": "2026-12-09"
     }
   ]
 }

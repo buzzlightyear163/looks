@@ -9,6 +9,7 @@ Nya looks byggs i Claude-projektet **Designlabbet**. Coin-byggen väljer en look
 ```
 index.html          showroomet
 looks.json          innehållsförteckningen (en rad per look)
+api/proxy.js        hämtar pris- och coin-data åt demosajterna när webbläsaren inte når källan direkt
 looks/_mall/        tomt recept att kopiera
 looks/<slug>/
   recept.md         allt som behövs för att bygga om looken
