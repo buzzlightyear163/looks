@@ -3,7 +3,7 @@
     {
       "slug": "organic",
       "name": "ORGANIC",
-      "summary": "Tyst trading-terminal i natten: nästan svart, en mint accent, live-siffror och en prick-våg.",
+      "summary": "Tyst trading-terminal i skogen på natten: mörk skogsgrön botten, en mint accent, live-siffror och en prick-våg.",
       "fitsFor": [
         "köpmotor",
         "scanner",
@@ -15,8 +15,8 @@
         "Geist Mono"
       ],
       "colors": [
-        "#050909",
-        "#111817",
+        "#06140E",
+        "#11291E",
         "#A0EBA3",
         "#EDF3EF",
         "#1E7A4C"

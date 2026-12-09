@@ -7,7 +7,7 @@ Första looken i biblioteket. Byggd för ORGANIC ($ORGANIC, "Only buys real buye
 - Vad Liam gillade: att den ser ut som en riktig produkt, lugn och mörk, med en enda accentfärg och data som rör sig.
 
 ## Känsla
-En tyst trading-terminal i natten: nästan svart, en mintgrön accent, och siffror som räknas live.
+En tyst trading-terminal i skogen på natten: mörk skogsgrön botten, en mintgrön accent, och siffror som räknas live.
 
 ## Passar till
 Köpmotor, scanner, checker. Allt där en coin bygger på data som går att visa live (score, volym, köp, holders).
@@ -38,7 +38,7 @@ Varje sektion har en mono-rad överst: `01  Live table  ———————  U
 
 ## Färger
 Mörkt tema.
-- Bakgrund `#050909`, ytor `#080c0c`, `#0b1010`, `#111817`, `#17201e`
+- Bakgrund mörk skogsgrön `#06140e`, ytor `#091a12`, `#0c2017`, `#11291e`, `#183326` (tidigare nästan svart `#050909`, bytt 9 dec 2026)
 - Linjer `rgba(220,240,228,.07)` och `.11`, mint-linje `rgba(160,235,163,.26)`
 - Text `#edf3ef`, sedan 72 %, 48 % och 24 % opacitet
 - Accent mint `#a0eba3`, djup grön `#1E7A4C` för små detaljer
@@ -62,14 +62,14 @@ Mörkt tema.
 En kolumn: rubrik med siffran först, brödtexten, CA-sökfältet i full bredd och de tre siffrorna i en rad. Scan-fönstret kommer direkt under och syns redan vid första scroll. Live-pillen döljs under 440 px så att köpknappen får plats. "Live table" visar score och organic-stapel på en rad per coin.
 
 ## Grafik
-- **Pfp:** tvåfärgat löv på nästan svart bakgrund, inget annat.
+- **Pfp:** tvåfärgat löv på mörkgrön bakgrund (`#0a1c13`), inget annat.
 - **Banner:** hörnramar och en enda centrerad rad, ingen lövsymbol. Nedre vänstra hörnet är tomt.
 - **Launch-bild:** ordet ORGANIC stort med löv, status Live.
 - Teaser-kort (1200 × 675): stor mint siffra eller tratt-lista, mono-fot med källa och tid, prick-vågen längs botten.
 
 ## Får inte
 - Byta mint mot en annan accent eller lägga till en andra accentfärg.
-- Ljus bakgrund, gradient-knappar, glas-effekter eller stora illustrationer.
+- Gå tillbaka till svart bakgrund, ljus bakgrund, gradient-knappar, glas-effekter eller stora illustrationer.
 - Ta bort live-datan. Looken bygger på att något faktiskt rör sig och räknas.
 - Gå över till rundade "app-kort" med skuggor. Allt ska vara tunna linjer och platta ytor.
 
