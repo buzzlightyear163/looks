@@ -79,6 +79,31 @@
       "demo": "looks/petrol-glass/demo/",
       "preview": "looks/petrol-glass/preview.png",
       "added": "2026-12-10"
+    },
+    {
+      "slug": "rake",
+      "name": "RAKE",
+      "summary": "Kasinot sett från huset: mörk spelfilt, en grön glödande horisont där en ljus pinne per pool tar sin avgift live, stor centrerad rubrik och en smal meny-skena.",
+      "fitsFor": [
+        "valv",
+        "yield",
+        "köpmotor"
+      ],
+      "reference": "",
+      "fonts": [
+        "Manrope",
+        "Geist Mono"
+      ],
+      "colors": [
+        "#040806",
+        "#0E1B14",
+        "#34E08A",
+        "#9AF5C4",
+        "#EBF3EE"
+      ],
+      "demo": "looks/rake/demo/",
+      "preview": "looks/rake/preview.png",
+      "added": "2026-12-10"
     }
   ]
 }
