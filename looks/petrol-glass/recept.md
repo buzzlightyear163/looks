@@ -65,7 +65,7 @@ Mörkt tema.
 En kolumn: pill, rubrik på tre rader, mening, full-bredd "Add to Claude", URL-pill, steg på en rad, chips, sedan glasrutan med flikar som scrollar i sidled. Verktygskorten scrollar i sidled med snap. Inget får vara bredare än skärmen: stora glöd-lager klipps med `overflow-x: clip`.
 
 ## Grafik
-- Pfp: B-märket (ett B som också är en pratbubbla, två textrader som hål) i vit glansig keramik på klar petrol-gradient (`pfp.png`). Alternativ: glas-B på mörk botten med horisont (`pfp-glas.png`), petrol-keramik på ljust (`pfp-ljus.png`).
+- Pfp: B-märket (ett B som också är en pratbubbla, två textrader som hål) i ljust aqua-glas med mjuk glans, på petrol-svart botten med aurora och samma glödande horisont som sajten (`pfp.png`, Liams val). Ljuset ritas med SVG-ljuseffekt; mjuka upp ljuset (blur på glans- och skugglagret) och rendera i 2x så ytan blir slät utan streck. Alternativ: vit keramik på klar petrol (`pfp-keramik.png`), petrol-keramik på ljust (`pfp-ljus.png`).
 - Banner: rubriken uppe till vänster, en glasruta med ett verktygssvar till höger, horisont i botten. Inget märke, nedre vänstra hörnet tomt.
 - Launch-bild: märke + ordmärke + grön "Live"-pill, rubriken, en mening, verktygsnamn som chips, glasrutan med fråga och svar till höger. Status alltid Live.
 
