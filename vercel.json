@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/looks/petrol-glass/demo/:path((?!assets/).*)", "destination": "/looks/petrol-glass/demo/index.html" }
+  ]
+}

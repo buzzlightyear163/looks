@@ -50,6 +50,35 @@
       "demo": "looks/wrapped/demo/",
       "preview": "looks/wrapped/preview.png",
       "added": "2026-12-09"
+    },
+    {
+      "slug": "petrol-glass",
+      "name": "Petrol Glass",
+      "summary": "Dyr AI-produkt på natten: djup petrol-svart botten, Liquid Glass-rutor med ljuskanter, en aqua-accent och en glödande horisont. Två kolumner med en glasruta full av stat-rutor.",
+      "fitsFor": [
+        "ai-verktyg",
+        "mcp",
+        "checker",
+        "verktyg"
+      ],
+      "reference": "",
+      "fonts": [
+        "Inter Tight",
+        "Instrument Serif",
+        "Instrument Sans",
+        "Bricolage Grotesque",
+        "IBM Plex Mono"
+      ],
+      "colors": [
+        "#061012",
+        "#0C1C1F",
+        "#9FE2E8",
+        "#EAF3F4",
+        "#1E5A66"
+      ],
+      "demo": "looks/petrol-glass/demo/",
+      "preview": "looks/petrol-glass/preview.png",
+      "added": "2026-12-10"
     }
   ]
 }
