@@ -104,6 +104,32 @@
       "demo": "looks/rake/demo/",
       "preview": "looks/rake/preview.png",
       "added": "2026-12-10"
+    },
+    {
+      "slug": "red-packet",
+      "name": "Red Packet",
+      "summary": "BNB-natt med guld och kuvert-rött: RAKE-stommen där horisonten glöder i guld, en pinne per dag räknar ned mot nyår och en röd pinne längst bort växer mot en enda natt.",
+      "fitsFor": [
+        "bnb",
+        "utbetalning",
+        "nedräkning",
+        "dragning"
+      ],
+      "reference": "",
+      "fonts": [
+        "Manrope",
+        "Geist Mono"
+      ],
+      "colors": [
+        "#0B0E11",
+        "#1E2329",
+        "#F0B90B",
+        "#D7261E",
+        "#F3F1EC"
+      ],
+      "demo": "looks/red-packet/demo/",
+      "preview": "looks/red-packet/preview.png",
+      "added": "2026-12-15"
     }
   ]
 }

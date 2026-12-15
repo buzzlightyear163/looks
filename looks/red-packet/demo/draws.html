@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" data-theme="packet">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draws · FIREGOAT</title>
+<meta name="description" content="Every FIREGOAT red envelope: the seed block, the 8 winners, every payout transaction, and a check for your own wallet.">
+<meta name="theme-color" content="#0B0E11">
+<meta property="og:image" content="og.png">
+<link rel="icon" href="fav.png">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/fg.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="rail">
+  <a class="rail-home" href="index.html" aria-label="FIREGOAT home">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="env" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF4A3A"/><stop offset="1" stop-color="#B51A14"/></linearGradient><linearGradient id="au" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9A3"/><stop offset="1" stop-color="#E0A400"/></linearGradient></defs><rect x="6" y="3" width="18" height="24" rx="3.2" fill="url(#env)"/><path d="M6.6 6.2 15 13l8.4-6.8" fill="none" stroke="url(#au)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="13.4" r="2.6" fill="url(#au)"/><path d="M11 21.5h8" stroke="url(#au)" stroke-width="1.3" stroke-linecap="round" opacity=".55"/></svg>
+    <span class="word" style="margin-left:10px;font-weight:800;font-size:1.2rem;letter-spacing:-.03em">FIREGOAT</span>
+  </a>
+  <nav class="rail-links" aria-label="Main">
+    <a class="rail-link" href="index.html"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9" cy="5.5" rx="5.5" ry="2.2"/><path d="M3.5 5.5v7c0 1.2 2.5 2.2 5.5 2.2s5.5-1 5.5-2.2v-7M3.5 9c0 1.2 2.5 2.2 5.5 2.2s5.5-1 5.5-2.2"/></svg>Pot</a>
+    <a class="rail-link" href="draws.html" aria-current="page"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="2.5" width="11" height="13" rx="2"/><path d="M3.8 4.6 9 8.6l5.2-4"/><circle cx="9" cy="8.8" r="1.3"/></svg>Draws</a>
+    <a class="rail-link" href="#winners"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14.5h12M3.6 12.2 2.6 5.6l3.7 2.7L9 3.5l2.7 4.8 3.7-2.7-1 6.6z"/></svg>Winners</a>
+    <a class="rail-link" href="docs.html"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5C7.6 3.5 5.6 3 3 3.2v10.5c2.6-.2 4.6.3 6 1.3m0-10.5c1.4-1 3.4-1.5 6-1.3v10.5c-2.6-.2-4.6.3-6 1.3m0-10.5V15"/></svg>Docs</a>
+  </nav>
+  <a class="rail-live" href="draws.html" aria-label="Countdown to the Year of the Fire Goat"><b><i></i><em id="cdDays">—</em></b><span>days to <span class="zh">丁未</span></span><small id="cdClock">--:--:--</small></a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="sheet"><span></span><span class="sr-only">Menu</span></button>
+</header>
+<nav class="sheet" id="sheet" aria-label="Main"><a href="index.html">Pot</a><a href="draws.html" aria-current="page">Draws</a><a href="#winners">Winners</a><a href="docs.html">Docs</a><a href="#" data-buy>Buy $FIREGOAT</a></nav>
+
+<main id="main">
+  <div class="wrap">
+    <div class="page-head">
+      <div class="title"><h1 class="t-h1">Draws</h1><span class="chip" id="phaseChip" data-tone="live"><i></i><span id="phaseText">Reading the pot</span></span></div>
+      <div class="controls"><a class="btn btn-primary" href="https://flap.sh" data-buy target="_blank" rel="noopener">Buy $FIREGOAT</a></div>
+    </div>
+    <p class="notice" id="notice" hidden></p>
+
+    <div class="figrow">
+      <div><span class="k" id="kNext">Next envelope in</span><span class="v num" id="vClock">--:--:--</span></div>
+      <div><span class="k">In it now</span><span class="v"><b id="vPot" style="font-weight:inherit">0.000</b><small>BNB</small></span></div>
+      <div><span class="k">New Year's Eve pot</span><span class="v"><b id="vNye" style="font-weight:inherit;color:#FFD9CF">0.000</b><small>BNB</small></span></div>
+      <div><span class="k">Wallets seen</span><span class="v"><b id="vHolders" style="font-weight:inherit">0</b><small>holders</small></span></div>
+    </div>
+
+    <div class="grid-app">
+      <div>
+        <section class="panel" data-flush aria-labelledby="h-all">
+          <header><h2 id="h-all">Every draw</h2><span class="aside" id="allAside">Times in Beijing</span></header>
+          <div class="body scroll-tbl">
+            <table class="table" id="tbl">
+              <thead><tr><th>Draw</th><th>Beijing</th><th class="r">Envelope</th><th class="r">To 除夕</th><th class="r">Winners</th><th>Status</th></tr></thead>
+              <tbody id="rows"><tr><td colspan="6" class="faint">Reading the draws.</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel" id="winners" aria-labelledby="h-win">
+          <header><h2 id="h-win">Winners</h2><span class="aside">Total BNB won, all envelopes</span></header>
+          <div class="body"><ol class="wins" id="board" style="margin-top:0;max-width:none"><li class="empty" style="display:block">No winners yet. The first envelope opens one hour after launch.</li></ol></div>
+        </section>
+      </div>
+
+      <aside id="side">
+        <section class="panel" aria-labelledby="h-sel">
+          <header><h2 id="h-sel">Selected draw</h2><span class="aside" id="selStatus"></span></header>
+          <div class="body" id="sel"><p class="faint t-small">Pick a draw in the list to see its seed block, winners and payouts.</p></div>
+        </section>
+
+        <section class="panel" id="verify" aria-labelledby="h-ver">
+          <header><h2 id="h-ver">Verify this draw</h2></header>
+          <div class="body">
+            <p class="t-small muted">Your browser downloads the holder snapshot of the selected draw, reruns the draw from its seed block hash with the engine's own code, and compares the result with what was paid.</p>
+            <button class="btn btn-secondary btn-sm" id="verifyBtn" style="margin-top:var(--s3)" disabled>Verify in my browser</button>
+            <div class="verify-out" id="verifyOut"></div>
+          </div>
+        </section>
+
+        <section class="panel" id="check" aria-labelledby="h-check">
+          <header><h2 id="h-check">Am I in?</h2></header>
+          <div class="body">
+            <p class="t-small muted">Paste a BNB Chain wallet. It reads your $FIREGOAT balance live.</p>
+            <form class="check" id="checkForm"><input id="checkIn" placeholder="0x…" autocomplete="off" spellcheck="false" aria-label="Wallet address"><button class="btn btn-primary btn-sm" style="height:44px">Check</button></form>
+            <div class="result" id="checkOut"></div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="base" style="margin-top:0;border-top:0;padding-top:0">
+      <span class="t-mono">Draws from block hashes · payouts in BNB · data refreshes every 20 s</span>
+      <nav aria-label="Links"><a href="index.html">Pot</a><a href="docs.html">Docs</a><a href="#" data-buy target="_blank" rel="noopener">Flap</a></nav>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/nn.js"></script>
+<script src="assets/fg.js"></script>
+<script>
+{
+  NN.boot(); FG.chrome();
+  const $ = (s) => document.querySelector(s);
+  let selId = (location.hash.match(/^#draw-(.+)$/) || [])[1] || null;
+  FG.follow($('#vPot'), () => FG.wei(FG.st.pot_now_wei), FG.digits);
+  FG.follow($('#vNye'), () => FG.wei(FG.st.nye_now_wei), FG.digits);
+
+  setInterval(() => { const ms = FG.nextDue() - Date.now(); $('#vClock').textContent = ms > 0 ? FG.hms(ms) : 'Opening…'; }, 1000);
+
+  const label = { paid: 'Paid', signed: 'Paying', skipped: 'Rolled over', failed: 'Failed', next: 'Next' };
+  function render() {
+    const st = FG.st, cfg = FG.cfg;
+    $('#vHolders').textContent = NN.int(st.holders_known || 0);
+    const notice = $('#notice');
+    if (!FG.ok) { notice.hidden = false; notice.textContent = 'Could not reach the draw data right now. Retrying.'; }
+    else if (!cfg.token || !st.launch_ts) { notice.hidden = false; notice.textContent = 'The draws start at launch. The first envelope opens one hour after the token goes live on Flap.'; }
+    else notice.hidden = true;
+    $('#phaseText').textContent = !FG.live() ? 'Before launch' : st.phase === 'done' ? 'All envelopes opened' : 'Live';
+
+    /* every draw: the ones that happened plus the next three */
+    const launch = st.launch_ts ? Date.parse(st.launch_ts) : null;
+    const plan = launch ? FG.schedule(launch, Date.parse(cfg.nye_at || FGC.nye)) : [];
+    const have = new Map(FG.draws.map((d) => [d.id, d]));
+    const upcoming = plan.filter((p) => !have.has(p.id)).slice(0, 3).map((p, i) => ({ id: p.id, kind: p.kind, due_at: new Date(p.due).toISOString(), status: i === 0 ? 'next' : 'later', winners: [] }));
+    const list = [...upcoming.reverse(), ...[...FG.draws].reverse()];
+    $('#allAside').textContent = launch ? `${FG.draws.length} drawn · ${plan.length} in total · times in Beijing` : 'Times in Beijing';
+    $('#rows').innerHTML = list.length ? list.map((d) => `<tr data-id="${FG.esc(d.id)}"${d.id === selId ? ' data-sel' : ''}><td>${FG.esc(FG.drawName(d))}</td><td class="mono">${FG.bj(d.due_at)}</td><td class="r">${d.envelope_wei ? FG.bnb(d.envelope_wei) : '—'}</td><td class="r">${d.to_nye_wei ? FG.bnb(d.to_nye_wei) : '—'}</td><td class="r">${d.winners.length || '—'}</td><td><span class="status" data-s="${d.status}"><i></i>${label[d.status] || 'Later'}</span></td></tr>`).join('')
+      : '<tr><td colspan="6" class="faint">The list fills in from launch.</td></tr>';
+    if (!selId) { const lastDone = [...FG.draws].reverse().find((d) => d.status !== 'skipped') || FG.draws.at(-1); if (lastDone) selId = lastDone.id; }
+    showSel();
+
+    /* winners board */
+    const tot = new Map();
+    for (const d of FG.draws) for (const w of d.winners) { const t = tot.get(w.addr) || { addr: w.addr, bnb: 0, n: 0 }; t.bnb += FG.wei(w.amount); t.n++; tot.set(w.addr, t); }
+    const top = [...tot.values()].sort((a, b) => b.bnb - a.bnb).slice(0, 20);
+    if (top.length) $('#board').innerHTML = top.map((w, i) => `<li class="${i === 0 ? 'lucky' : ''}"><span class="n">${String(i + 1).padStart(2, '0')}</span><a class="a" href="${FG.addrUrl(w.addr)}" target="_blank" rel="noopener">${FG.short(w.addr)}</a><span class="amt">${FG.bnb(w.bnb)} BNB</span><span class="tx">${w.n} envelope${w.n > 1 ? 's' : ''}</span></li>`).join('');
+  }
+  function showSel() {
+    const d = FG.draws.find((x) => x.id === selId);
+    document.querySelectorAll('#rows tr').forEach((tr) => tr.toggleAttribute('data-sel', tr.dataset.id === selId));
+    $('#verifyBtn').disabled = !d || !d.winners.length;
+    if (!d) return;
+    $('#selStatus').innerHTML = `<span class="status" data-s="${d.status}"><i></i>${label[d.status]}</span>`;
+    const wins = d.winners.map((w, i) => `<li class="${i === 0 ? 'lucky' : ''}"><span class="n">${String(i + 1).padStart(2, '0')}</span><a class="a" href="${FG.addrUrl(w.addr)}" target="_blank" rel="noopener">${FG.short(w.addr)}</a><span class="amt">${FG.bnb(w.amount)}</span><a class="tx" href="${FG.txUrl(w.tx)}" target="_blank" rel="noopener">tx ↗</a></li>`).join('');
+    $('#sel').innerHTML = `<p class="t-h3" style="margin-bottom:var(--s3)">${FG.esc(FG.drawName(d))}</p>
+      <dl class="kv2">
+        <dt>Draw time</dt><dd>${FG.bj(d.due_at)} Beijing</dd>
+        <dt>Envelope</dt><dd>${FG.bnb(d.envelope_wei)} BNB to ${d.winners.length || 0}</dd>
+        <dt>To 除夕 pot</dt><dd>${FG.bnb(d.to_nye_wei)} BNB</dd>
+        <dt>Seed block</dt><dd>${d.seed_block ? `<a href="${FG.blockUrl(d.seed_block)}" target="_blank" rel="noopener">${d.seed_block} ↗</a>` : '—'}</dd>
+        <dt>Seed hash</dt><dd>${FG.esc(d.seed_hash || '—')}</dd>
+        <dt>Balances at</dt><dd>${d.snapshot_block === 'latest' ? 'latest block (late draw)' : 'the seed block'}</dd>
+        <dt>Eligible</dt><dd>${d.eligible ?? '—'} wallets</dd>
+      </dl>
+      ${d.note ? `<p class="t-small muted" style="margin-top:var(--s3)">${FG.esc(d.note)}</p>` : ''}
+      ${wins ? `<ol class="wins" style="margin-top:var(--s4)">${wins}</ol>` : ''}`;
+  }
+  $('#rows').addEventListener('click', (e) => { const tr = e.target.closest('tr[data-id]'); if (!tr || !FG.draws.some((d) => d.id === tr.dataset.id)) return; selId = tr.dataset.id; history.replaceState(null, '', '#draw-' + selId); $('#verifyOut').textContent = ''; showSel(); });
+
+  /* verify: rerun the draw from public data with the engine's own functions */
+  $('#verifyBtn').addEventListener('click', async () => {
+    const d = FG.draws.find((x) => x.id === selId), out = $('#verifyOut');
+    if (!d) return;
+    out.textContent = 'Downloading the snapshot…';
+    try {
+      const [{ ethers }, V] = await Promise.all([import('https://cdn.jsdelivr.net/npm/ethers@6.13.5/+esm'), import('./assets/verify.js')]);
+      const snap = [];
+      for (let from = 0; ; from += 1000) { const part = await fetch(`${FGC.api}/snapshots?draw_id=eq.${encodeURIComponent(d.id)}&select=addr,weight&order=addr&offset=${from}&limit=1000`, { headers: { apikey: FGC.key } }).then((r) => r.json()); snap.push(...part); if (part.length < 1000) break; }
+      const cands = snap.map((s) => ({ addr: s.addr, w: Number((BigInt(s.weight) * 1000n) / 10n ** 18n) / 1000 }));
+      const win = V.pickWinners(ethers, d.seed_hash, d.id, cands, d.winners.length).map((w) => w.addr).sort();
+      const amts = V.luckySplit(ethers, d.seed_hash, d.id, BigInt(d.envelope_wei), d.winners.length).map(String).sort();
+      const paid = d.winners.map((w) => w.addr).sort(), paidAmts = d.winners.map((w) => w.amount).sort();
+      const okW = JSON.stringify(win) === JSON.stringify(paid), okA = JSON.stringify(amts) === JSON.stringify(paidAmts);
+      out.innerHTML = okW && okA ? `<span class="ok-line">Matches.</span> ${snap.length} wallets in the snapshot, the same ${paid.length} winners and the same shares.` : `<span class="no-line">Does not match.</span> Winners ${okW ? 'match' : 'differ'}, shares ${okA ? 'match' : 'differ'}.`;
+    } catch (e) { out.textContent = 'Could not verify right now: ' + e.message; }
+  });
+
+  /* am I in? */
+  $('#checkForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const a = $('#checkIn').value.trim().toLowerCase(), out = $('#checkOut');
+    if (!/^0x[0-9a-f]{40}$/.test(a)) { out.innerHTML = '<span class="no-line">That is not a BNB Chain address.</span>'; return; }
+    if (!FG.cfg.token) { out.textContent = 'The token is not live yet. Check again after launch.'; return; }
+    out.textContent = 'Reading your balance…';
+    try {
+      const r = await fetch(FGC.rpc, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_call', params: [{ to: FG.cfg.token, data: '0x70a08231' + a.slice(2).padStart(64, '0') }, 'latest'] }) }).then((x) => x.json());
+      const bal = Number(BigInt(r.result || '0x0') / 10n ** 15n) / 1e3, min = Number(FG.cfg.min_hold || 100000);
+      const ex = [FG.cfg.payout, ...(FG.cfg.dev || [])].filter(Boolean).map((x) => x.toLowerCase());
+      const won = FG.draws.flatMap((d) => d.winners.filter((w) => w.addr === a).map((w) => FG.wei(w.amount)));
+      const last = [...FG.draws].reverse().find((d) => d.total_weight && d.total_weight !== '0');
+      const total = last ? Number(BigInt(last.total_weight) / 10n ** 15n) / 1e3 : 0, k = FG.cfg.winners_daily || 8;
+      const p = total > 0 ? 1 - Math.pow(1 - Math.min(1, bal / total), k) : null;
+      let html = `<span class="big">${NN.int(bal)} $FIREGOAT</span>`;
+      if (ex.includes(a)) html += '<span class="no-line">This wallet is excluded from the draws (payout or dev wallet).</span>';
+      else if (bal >= min) html += `<span class="ok-line">You are in the next draw.</span>${p != null ? ` Your chance of a share is about <b>${NN.num(100 * p, p < .01 ? 2 : 1)} %</b> per envelope, by the last snapshot.` : ''}`;
+      else html += `<span class="no-line">Not in the draw yet.</span> Hold at least <b>${NN.int(min)}</b> $FIREGOAT at draw time.`;
+      if (won.length) html += `<br>Won so far: <b>${FG.bnb(won.reduce((x, y) => x + y, 0))} BNB</b> from ${won.length} envelope${won.length > 1 ? 's' : ''}.`;
+      out.innerHTML = html;
+    } catch (err) { out.textContent = 'Could not read the balance right now.'; }
+  });
+
+  FG.on(render);
+  FG.start();
+}
+</script>
+</body>
+</html>

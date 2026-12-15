@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" data-theme="packet">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs · FIREGOAT</title>
+<meta name="description" content="How FIREGOAT works: the tax, the pot, the daily draw at 20:00 Beijing, the New Year's Eve envelope for 88 holders, and how to verify every draw.">
+<meta name="theme-color" content="#0B0E11">
+<meta property="og:image" content="og.png">
+<link rel="icon" href="fav.png">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/fg.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="rail">
+  <a class="rail-home" href="index.html" aria-label="FIREGOAT home">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="env" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF4A3A"/><stop offset="1" stop-color="#B51A14"/></linearGradient><linearGradient id="au" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9A3"/><stop offset="1" stop-color="#E0A400"/></linearGradient></defs><rect x="6" y="3" width="18" height="24" rx="3.2" fill="url(#env)"/><path d="M6.6 6.2 15 13l8.4-6.8" fill="none" stroke="url(#au)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="13.4" r="2.6" fill="url(#au)"/><path d="M11 21.5h8" stroke="url(#au)" stroke-width="1.3" stroke-linecap="round" opacity=".55"/></svg>
+    <span class="word" style="margin-left:10px;font-weight:800;font-size:1.2rem;letter-spacing:-.03em">FIREGOAT</span>
+  </a>
+  <nav class="rail-links" aria-label="Main">
+    <a class="rail-link" href="index.html"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9" cy="5.5" rx="5.5" ry="2.2"/><path d="M3.5 5.5v7c0 1.2 2.5 2.2 5.5 2.2s5.5-1 5.5-2.2v-7M3.5 9c0 1.2 2.5 2.2 5.5 2.2s5.5-1 5.5-2.2"/></svg>Pot</a>
+    <a class="rail-link" href="draws.html"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="2.5" width="11" height="13" rx="2"/><path d="M3.8 4.6 9 8.6l5.2-4"/><circle cx="9" cy="8.8" r="1.3"/></svg>Draws</a>
+    <a class="rail-link" href="draws.html#winners"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14.5h12M3.6 12.2 2.6 5.6l3.7 2.7L9 3.5l2.7 4.8 3.7-2.7-1 6.6z"/></svg>Winners</a>
+    <a class="rail-link" href="docs.html" aria-current="page"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5C7.6 3.5 5.6 3 3 3.2v10.5c2.6-.2 4.6.3 6 1.3m0-10.5c1.4-1 3.4-1.5 6-1.3v10.5c-2.6-.2-4.6.3-6 1.3m0-10.5V15"/></svg>Docs</a>
+  </nav>
+  <a class="rail-live" href="draws.html" aria-label="Countdown to the Year of the Fire Goat"><b><i></i><em id="cdDays">—</em></b><span>days to <span class="zh">丁未</span></span><small id="cdClock">--:--:--</small></a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="sheet"><span></span><span class="sr-only">Menu</span></button>
+</header>
+<nav class="sheet" id="sheet" aria-label="Main"><a href="index.html">Pot</a><a href="draws.html">Draws</a><a href="draws.html#winners">Winners</a><a href="docs.html" aria-current="page">Docs</a><a href="#" data-buy>Buy $FIREGOAT</a></nav>
+
+<main id="main">
+  <div class="wrap doc">
+    <nav class="doc-nav" aria-label="Docs sections"><p>Start</p><a href="#overview">Overview</a><a href="#tax">The tax</a><a href="#pot">The pot</a><a href="#when">When envelopes open</a><p>The draw</p><a href="#who">Who is in</a><a href="#draw">How 8 are picked</a><a href="#shares">Lucky shares</a><a href="#verify">Verify a draw</a><a href="#nye">除夕, the big one</a><p>More</p><a href="#addresses">Addresses</a><a href="#faq">Questions</a><a href="#next">Next</a><a href="#risk">Risks</a></nav>
+    <article class="prose">
+      <p class="eyebrow">FIREGOAT · docs</p>
+      <h1 id="overview">Red envelopes until the Fire Goat.</h1>
+      <p class="lede">$FIREGOAT is a tax token on Flap, on BNB Chain. Its tax fills a pot of red envelopes (红包). Every day at 20:00 Beijing time one envelope goes to 8 holders, picked by bag size. Half of every day is kept back, and on New Year's Eve, 5 February 2027, 88 holders split all of it. The next morning the Year of the Fire Goat (丁未) begins.</p>
+      <div class="callout">No staking, no claiming, no rounds to join. If you hold at least the minimum at draw time, you are in. Winners are paid in BNB, straight to their wallets.</div>
+
+      <h2 id="tax">The tax</h2>
+      <p>Every buy and sell pays <strong>3 %</strong>. It is collected by Flap's Tax Token V3 in $FIREGOAT and sold for BNB in batches, when enough has built up. That BNB goes to a Flap <strong>Split Vault</strong>, which forwards it on the spot: <strong>90 %</strong> to the public payout wallet and <strong>10 %</strong> to the dev wallet. Nobody has to claim anything for that to happen.</p>
+      <p>Because Flap sells the tax in batches, the pot grows in steps rather than with every single trade. Just before each draw, the payout script also pushes out any tax that Flap is still holding, so it lands in that envelope.</p>
+
+      <h2 id="pot">The pot</h2>
+      <p>The payout wallet holds two things: the <strong>New Year's Eve pot</strong>, and everything that came in since the last envelope. At each draw the new part is split in two. One half is today's envelope. The other half is added to the New Year's Eve pot and stays in the wallet until 5 February.</p>
+      <table><tr><th>Part</th><th>Where it goes</th></tr><tr><td>Half of each day's new BNB</td><td>Today's envelope, 8 holders</td></tr><tr><td>The other half</td><td>The New Year's Eve pot, 88 holders on 5 Feb</td></tr><tr><td>0.0015 BNB</td><td>Stays in the wallet to pay gas for payouts</td></tr></table>
+      <p>If an envelope would be smaller than 0.004 BNB, it is skipped and rolls over into the next one, so nobody gets paid dust.</p>
+
+      <h2 id="when">When envelopes open</h2>
+      <table>
+        <tr><th>When</th><th>Envelope</th><th>Winners</th></tr>
+        <tr><td>Day one, every hour for 24 hours after launch</td><td>Hourly envelope</td><td>8</td></tr>
+        <tr><td>Every day at 20:00 Beijing (12:00 UTC, 13:00 CET)</td><td>Daily envelope</td><td>8</td></tr>
+        <tr><td>5 February 2027, 20:00 Beijing (除夕)</td><td>The New Year's Eve envelope</td><td>88</td></tr>
+      </table>
+      <p>20:00 on 除夕 is when the Spring Festival Gala starts in China. A few hours later, at midnight Beijing time, the Year of the Fire Goat begins. The last Fire Goat year was 1967, and the next one is 2087.</p>
+
+      <h2 id="who">Who is in</h2>
+      <p>Every wallet that holds at least <strong id="minHold">100,000</strong> $FIREGOAT at the draw's seed block. Your chance grows with your bag: each token you hold is one ticket. You do not have to do anything. These never win:</p>
+      <ul><li>The trading pool and Flap's own contracts (the bonding curve, the vault, the tax processor)</li><li>The payout wallet and the dev wallet</li><li>Any smart contract, including lockers and other vaults</li></ul>
+      <p>A wallet wins at most one share per envelope, but it can win again in later envelopes.</p>
+
+      <h2 id="draw">How 8 are picked</h2>
+      <p>The draw cannot be steered by the payout script, because the randomness comes from the chain:</p>
+      <ol>
+        <li><strong>Seed.</strong> The seed is the hash of the first BNB Chain block at or after the draw time. Nobody knows it until that block exists.</li>
+        <li><strong>Snapshot.</strong> Every known holder's balance is read at that same block. Holders below the minimum and excluded wallets are dropped. The snapshot is published with the draw.</li>
+        <li><strong>Draw.</strong> Each holder gets a key from <code>keccak256(seed, draw id, address)</code>, turned into a number <code>u</code> between 0 and 1. Their score is <code>ln(u) / balance</code>, and the 8 highest scores win. This is a standard weighted draw without replacement (Efraimidis–Spirakis): a wallet with twice the bag has twice the weight.</li>
+        <li><strong>Pay.</strong> The payouts are signed once and stored, then sent. If sending fails, the same signed transactions are sent again, so a wallet can never be paid twice for one envelope.</li>
+      </ol>
+
+      <h2 id="shares">Lucky shares</h2>
+      <p>Like a WeChat lucky packet (拼手气红包), the envelope is not split evenly. Each of the 8 shares gets a size of 1 to 5 parts from the same seed, so the biggest share is at most five times the smallest. The draws page marks the luckiest share of every envelope.</p>
+
+      <h2 id="verify">Verify a draw</h2>
+      <p>On the <a class="link" href="draws.html#verify">draws page</a>, pick a draw and press <strong>Verify in my browser</strong>. Your browser downloads that draw's snapshot, reruns it with the exact functions the payout script uses, and compares the result with what was paid. You can also do it by hand:</p>
+      <div class="codeblock"><header><span>verify.js</span><button class="copy" data-copy-from="#vcode">Copy</button></header><pre id="vcode">import { ethers } from 'https://cdn.jsdelivr.net/npm/ethers@6.13.5/+esm';
+import { pickWinners, luckySplit } from 'https://YOUR-FIREGOAT-SITE/assets/verify.js';
+// draw = one row of /rest/v1/draws, snapshot = its rows of /rest/v1/snapshots
+const cands = snapshot.map(s => ({ addr: s.addr, w: Number(BigInt(s.weight) * 1000n / 10n ** 18n) / 1000 }));
+const winners = pickWinners(ethers, draw.seed_hash, draw.id, cands, 8);
+const shares = luckySplit(ethers, draw.seed_hash, draw.id, BigInt(draw.envelope_wei), 8);</pre></div>
+      <p>Every payout is a normal BNB transfer from the payout wallet, so each one is also on BscScan.</p>
+
+      <h2 id="nye">除夕, the big one</h2>
+      <p>On <strong>5 February 2027 at 20:00 Beijing</strong>, the whole payout wallet is opened: the New Year's Eve pot plus that day's tax. It goes to <strong>88</strong> holders (8 is the lucky number), drawn the same way, with lucky shares. If fewer than 88 wallets qualify, every one of them wins. After that the countdown ends and the Fire Goat has arrived.</p>
+
+      <h2 id="addresses">Addresses</h2>
+      <table id="addrTbl"><tr><th>What</th><th>Address</th></tr><tr><td>$FIREGOAT</td><td class="mono" id="aToken">Shown at launch</td></tr><tr><td>Payout wallet</td><td class="mono" id="aPayout">Shown at launch</td></tr><tr><td>Dev wallet</td><td class="mono" id="aDev">Shown at launch</td></tr></table>
+      <p>The draw data is public: <code>/rest/v1/draws</code>, <code>/rest/v1/snapshots</code> and <code>/rest/v1/state</code> on <code>eopwksrxkwaageukauxf.supabase.co</code>, read with the key in this site's code.</p>
+
+      <h2 id="faq">Questions</h2>
+      <h3>Do I need to stake, claim or join a round?</h3><p>No. Holding is enough. Winners get BNB sent to them.</p>
+      <h3>When exactly is the draw?</h3><p>The seed is fixed at the draw time, by the first block after it. The payouts usually land within a few minutes after that.</p>
+      <h3>What if nobody trades for a day?</h3><p>Then the envelope is small or rolls over. The New Year's Eve pot keeps what it already has.</p>
+      <h3>What if the script stops?</h3><p>The BNB stays in the payout wallet, and the script opens the missed envelopes one by one when it is back. Seeds are still taken from the block at each original draw time.</p>
+      <h3>Can a winner be chosen by hand?</h3><p>No. Winners come only from the seed block hash and the snapshot, and anyone can recompute them.</p>
+
+      <h2 id="next">Next</h2>
+      <p>The next step is moving the draw itself on chain, into a Flap vault of its own, and sealed envelopes whose amount you only see when you open them.</p>
+
+      <h2 id="risk">Risks</h2>
+      <p>$FIREGOAT is a memecoin. Envelopes depend on trading volume and can be small. The payout script runs off chain and holds the payout wallet's key. Its rules and every payout are public, but you are trusting it to keep running until 5 February. Nothing here is financial advice.</p>
+    </article>
+    <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#tax">The tax</a><a href="#pot">The pot</a><a href="#when">When</a><a href="#draw">The draw</a><a href="#verify">Verify</a><a href="#nye">除夕</a></nav>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="base" style="margin-top:0;border-top:0;padding-top:0">
+      <span class="t-mono">Built on BNB Chain · tax via Flap · draws from block hashes</span>
+      <nav aria-label="Links"><a href="index.html">Pot</a><a href="draws.html">Draws</a><a href="#" data-buy target="_blank" rel="noopener">Flap</a></nav>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/nn.js"></script>
+<script src="assets/fg.js"></script>
+<script>
+{
+  NN.boot(); FG.chrome();
+  const $ = (s) => document.querySelector(s);
+  $('#vcode').textContent = $('#vcode').textContent.replace('https://YOUR-FIREGOAT-SITE', location.origin);
+  FG.on(() => {
+    const c = FG.cfg;
+    if (c.min_hold) $('#minHold').textContent = NN.int(Number(c.min_hold));
+    const link = (a) => `<a href="${FG.addrUrl(a)}" target="_blank" rel="noopener">${a}</a>`;
+    if (c.token) $('#aToken').innerHTML = link(c.token);
+    if (c.payout) $('#aPayout').innerHTML = link(c.payout);
+    if (c.dev && c.dev.length) $('#aDev').innerHTML = c.dev.map(link).join('<br>');
+  });
+  FG.start();
+}
+</script>
+</body>
+</html>

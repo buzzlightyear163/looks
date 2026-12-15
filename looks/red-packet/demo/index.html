@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en" data-theme="packet">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIREGOAT · Red envelopes until the Fire Goat.</title>
+<meta name="description" content="A tax token on Flap, BNB Chain. Every trade fills a pot of red envelopes: 8 holders paid in BNB every day at 20:00 Beijing time, and 88 holders on New Year's Eve, 5 February 2027.">
+<meta name="theme-color" content="#0B0E11">
+<meta property="og:title" content="FIREGOAT · Red envelopes until the Fire Goat.">
+<meta property="og:description" content="Every trade fills the pot. Every day, 8 holders get paid. On New Year's Eve, 88 open the big one.">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="fav.png">
+<link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/fg.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="rail" data-arrive="nav">
+  <a class="rail-home" href="index.html" aria-label="FIREGOAT home">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="env" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF4A3A"/><stop offset="1" stop-color="#B51A14"/></linearGradient><linearGradient id="au" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9A3"/><stop offset="1" stop-color="#E0A400"/></linearGradient></defs><rect x="6" y="3" width="18" height="24" rx="3.2" fill="url(#env)"/><path d="M6.6 6.2 15 13l8.4-6.8" fill="none" stroke="url(#au)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="13.4" r="2.6" fill="url(#au)"/><path d="M11 21.5h8" stroke="url(#au)" stroke-width="1.3" stroke-linecap="round" opacity=".55"/></svg>
+    <span class="word" style="margin-left:10px;font-weight:800;font-size:1.2rem;letter-spacing:-.03em">FIREGOAT</span>
+  </a>
+  <nav class="rail-links" aria-label="Main">
+    <a class="rail-link" href="index.html" aria-current="page"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9" cy="5.5" rx="5.5" ry="2.2"/><path d="M3.5 5.5v7c0 1.2 2.5 2.2 5.5 2.2s5.5-1 5.5-2.2v-7M3.5 9c0 1.2 2.5 2.2 5.5 2.2s5.5-1 5.5-2.2"/></svg>Pot</a>
+    <a class="rail-link" href="draws.html"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="2.5" width="11" height="13" rx="2"/><path d="M3.8 4.6 9 8.6l5.2-4"/><circle cx="9" cy="8.8" r="1.3"/></svg>Draws</a>
+    <a class="rail-link" href="draws.html#winners"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14.5h12M3.6 12.2 2.6 5.6l3.7 2.7L9 3.5l2.7 4.8 3.7-2.7-1 6.6z"/></svg>Winners</a>
+    <a class="rail-link" href="docs.html"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5C7.6 3.5 5.6 3 3 3.2v10.5c2.6-.2 4.6.3 6 1.3m0-10.5c1.4-1 3.4-1.5 6-1.3v10.5c-2.6-.2-4.6.3-6 1.3m0-10.5V15"/></svg>Docs</a>
+  </nav>
+  <a class="rail-live" href="draws.html" aria-label="Countdown to the Year of the Fire Goat">
+    <b><i></i><em id="cdDays">—</em></b><span>days to <span class="zh">丁未</span></span><small id="cdClock">--:--:--</small>
+  </a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="sheet"><span></span><span class="sr-only">Menu</span></button>
+</header>
+<nav class="sheet" id="sheet" aria-label="Main">
+  <a href="index.html" aria-current="page">Pot</a><a href="draws.html">Draws</a><a href="draws.html#winners">Winners</a><a href="docs.html">Docs</a><a href="#" data-buy>Buy $FIREGOAT</a>
+</nav>
+
+<main id="main">
+  <!-- HERO: the pot as a horizon. One tine per day, today glows, the red one is New Year's Eve. -->
+  <section class="hero bleed" data-scene data-label="The pot" data-tone="accent">
+    <div class="horizon" id="hz" data-horizon="intro dive" data-rim=".71"></div>
+    <div class="packets" id="packets"></div>
+    <span class="tag today" id="tagToday">Today · 8 holders</span>
+    <span class="tag nye" id="tagNye"><span class="zh">除夕</span>88 holders</span>
+    <div class="wrap">
+      <p class="built" data-arrive="sub"><i></i>Built on BNB Chain · launched on Flap</p>
+      <h1 class="t-hero"><span class="mask"><span data-arrive="l1">Red envelopes</span></span><span class="mask"><span data-arrive="l2"><span class="gold">until the<br class="mbr"> Fire Goat.</span></span></span></h1>
+      <p class="second" data-arrive="sub">Every trade fills the pot. Every day, 8 holders get paid.</p>
+      <p class="sub" data-arrive="sub">Half of each day's tax pays 8 holders at 20:00 Beijing time. The other half waits for New Year's Eve, when 88 holders open the big one.</p>
+      <div class="actions" data-arrive="act">
+        <a class="btn btn-primary btn-lg" href="https://flap.sh" data-buy target="_blank" rel="noopener">Buy $FIREGOAT</a>
+        <a class="btn btn-secondary btn-lg" href="draws.html">See today's envelope</a>
+      </div>
+    </div>
+    <dl class="figs wrap" data-arrive="fig">
+      <div><dt id="fPotLabel">in today's envelope</dt><dd><b id="fPot">0.000</b><span class="u">BNB</span></dd></div>
+      <div><dt>paid to holders</dt><dd><b id="fPaid">0.000</b><span class="u">BNB</span></dd></div>
+      <div><dt>New Year's Eve pot</dt><dd class="nye"><b id="fNye">0.000</b><span class="u">BNB</span></dd></div>
+    </dl>
+  </section>
+
+  <!-- HOW: steps + every envelope so far -->
+  <section class="band" data-scene data-label="How it fills" data-tone="hot" aria-labelledby="h-trade">
+    <div class="wrap">
+      <div class="head2">
+        <h2 class="t-display" id="h-trade">Every trade<br>fills the pot.</h2>
+        <p class="lede">$FIREGOAT has a 3 % tax on every buy and sell. Flap turns it into BNB, and 90 % of it lands in a public payout wallet that does one thing: open red envelopes for holders. No staking, no claiming, no rounds to join. Hold the token and you are in every draw.</p>
+      </div>
+      <ol class="steps" id="steps"></ol>
+      <figure class="figure">
+        <figcaption class="cap"><span id="barsCap">Every envelope so far</span><a class="link" href="draws.html">All draws</a></figcaption>
+        <ol class="bars" id="bars"><li><span class="d">—</span><span class="track"><i style="width:0"></i></span><span class="v">—</span></li></ol>
+        <div class="legend2"><span><i></i>Paid to 8 holders</span><span><i class="r"></i>Kept for New Year's Eve</span></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- NEXT: the countdown and the last winners -->
+  <section class="band black" data-scene data-label="Next envelope" data-tone="cool" aria-labelledby="h-next">
+    <div class="wrap center">
+      <p class="eyebrow" id="nextWhen">Next envelope</p>
+      <h2 class="sr-only" id="h-next">Next envelope</h2>
+      <p class="clock" id="nextClock">--:--:--</p>
+      <div class="next-meta"><span>In it now <b id="nextPot">0.000 BNB</b></span><span>For <b id="nextN">8 holders</b>, picked by bag size</span><span id="nextAt"></span></div>
+      <h3 class="t-h2" style="margin-top:var(--s8)" id="lastTitle">The last envelope</h3>
+      <ol class="wins" id="lastWins"><li class="empty" style="display:block">The first envelope opens one hour after launch.</li></ol>
+      <a class="btn btn-secondary" href="draws.html" style="margin-top:var(--s6)">Every draw and winner</a>
+    </div>
+  </section>
+
+  <!-- PARTS -->
+  <section class="band line" data-scene data-label="Inside" data-tone="warm" aria-labelledby="h-parts">
+    <div class="wrap">
+      <h2 class="t-h2" id="h-parts" style="max-width:20ch;margin-bottom:var(--s7)">One pot, one countdown, everything on chain.</h2>
+      <div class="cards">
+        <a class="card" href="draws.html"><div class="field" data-fgm="orbit"></div><span class="title">Draws</span><span class="body">Every envelope with its seed block, its 8 winners and every payout transaction.</span></a>
+        <a class="card" href="draws.html#check"><div class="field" data-fgm="bodies"></div><span class="title">Am I in?</span><span class="body">Paste a wallet and see if it makes the next draw, and its chance.</span></a>
+        <a class="card" href="draws.html#winners"><div class="field" data-fgm="packet"></div><span class="title">Winners</span><span class="body">Who got paid, how much, and the luckiest share of each envelope.</span></a>
+        <a class="card" href="docs.html#nye"><div class="field" data-fgm="core" data-red></div><span class="title">除夕 pot</span><span class="body">Half of every day, kept for one night. 88 holders split it on 5 February.</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEASURED -->
+  <section class="band" data-scene data-label="Measured" data-tone="accent" aria-labelledby="h-meas" style="padding-block:var(--s8)">
+    <div class="wrap">
+      <div class="strip-row">
+        <h2 class="t-h3" id="h-meas">Measured now</h2>
+        <dl class="readings">
+          <div><dt>Envelopes opened</dt><dd><span id="mOpened">0</span><small>of <b id="mAll" style="font-weight:500">—</b></small></dd></div>
+          <div><dt>Wallets paid</dt><dd><span id="mPaid">0</span><small>shares</small></dd></div>
+          <div><dt>Luckiest share</dt><dd><span id="mBest">0</span><small>BNB</small></dd></div>
+        </dl>
+        <a class="btn btn-secondary" href="draws.html#check">Am I in?</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECIMEN: the rules on paper -->
+  <section class="band specimen" data-scene data-label="The rules" data-tone="paper" aria-labelledby="h-paper">
+    <div class="wrap">
+      <div class="paper-stage">
+        <figure class="paper-ring" id="ring"><figcaption><span id="ringCap" style="font-size:1rem;font-weight:650">8 shares</span><span id="ringCount" class="faint">the last envelope</span></figcaption></figure>
+      </div>
+      <p class="paper-by">FIREGOAT · the red envelope rules</p>
+      <h2 class="paper-title" id="h-paper">Picked by the chain, paid like a lucky packet</h2>
+      <p class="paper-lede">At each draw time the first BNB Chain block after it becomes the seed. Every holder's bag at that block is their ticket weight, 8 wallets are drawn from it, and the envelope is split unevenly like a WeChat lucky packet. Anyone can redo the draw from public data and get the same 8.</p>
+      <dl class="rules">
+        <div><dt>Tax</dt><dd>3 % / 3 %<small>buy and sell, in BNB</small></dd></div>
+        <div><dt>To the pot</dt><dd>90 %<small>10 % to the dev wallet</small></dd></div>
+        <div><dt>Every day</dt><dd>8 holders<small>20:00 Beijing · 13:00 CET</small></dd></div>
+        <div><dt>除夕 · 5 Feb</dt><dd>88 holders<small>the whole New Year pot</small></dd></div>
+      </dl>
+      <div class="paper-actions"><a class="btn btn-lg btn-ink" href="docs.html#draw">Read the rules</a><a class="link-ink" href="draws.html#verify">Verify a draw</a></div>
+    </div>
+  </section>
+
+  <!-- BUILD / VERIFY -->
+  <section class="band" data-scene data-label="Verify" data-tone="accent" aria-label="Seed and data">
+    <div class="wrap build">
+      <div>
+        <p class="eyebrow">Seed · every draw</p>
+        <p class="code-line">seed = hash(first block ≥ 20:00 Beijing)</p>
+        <div class="row-btns"><a class="btn btn-primary" href="docs.html#draw">How the draw works</a><a class="btn btn-secondary" href="draws.html#verify">Verify one</a></div>
+      </div>
+      <div>
+        <p class="eyebrow">Payout wallet · public</p>
+        <div class="cmd"><code id="payoutAddr">Shown at launch</code><button class="copy" data-copy-from="#payoutAddr">Copy</button></div>
+        <div class="row-btns"><a class="btn btn-secondary" id="payoutLink" href="docs.html#addresses">Open on BscScan</a></div>
+      </div>
+      <div class="ca" id="ca" hidden><b>$FIREGOAT</b><span class="mint"></span><button class="copy">Copy CA</button><a href="#" data-buy target="_blank" rel="noopener">Flap</a></div>
+    </div>
+  </section>
+
+  <!-- CLOSE -->
+  <section class="close bleed" data-scene data-label="丁未" data-tone="accent" aria-labelledby="h-close">
+    <div class="horizon" data-horizon></div>
+    <div class="wrap">
+      <h2 class="t-display" id="h-close">The Fire Goat arrives in <span class="gold" id="closeDays">—</span> days.</h2>
+      <a class="btn btn-primary btn-lg" href="https://flap.sh" data-buy target="_blank" rel="noopener">Buy $FIREGOAT</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <span style="display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.5rem;letter-spacing:-.03em"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="6" y="3" width="18" height="24" rx="3.2" fill="#D7261E"/><path d="M6.6 6.2 15 13l8.4-6.8" fill="none" stroke="#F0B90B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="13.4" r="2.6" fill="#F0B90B"/></svg>FIREGOAT</span>
+        <p class="line">Red envelopes until the Fire Goat.</p>
+      </div>
+      <nav aria-label="Footer"><a href="index.html">Pot</a><a href="draws.html">Draws</a><a href="draws.html#winners">Winners</a><a href="draws.html#check">Am I in?</a><a href="docs.html">Docs</a></nav>
+    </div>
+    <div class="base">
+      <span class="t-mono">Built on BNB Chain · tax via Flap · draws from block hashes</span>
+      <nav aria-label="Links"><a href="docs.html">Docs</a><a href="#" data-buy target="_blank" rel="noopener">Flap</a><a href="#" id="xLink" target="_blank" rel="noopener">X</a></nav>
+    </div>
+    <p class="t-small faint" style="margin-top:var(--s4)">FIREGOAT is a memecoin with a live payout script. Envelopes depend on trading volume and can be small or skipped when the pot is tiny. Nothing here is financial advice.</p>
+  </div>
+</footer>
+
+<script src="assets/nn.js"></script>
+<script src="assets/fg.js"></script>
+<script>
+{
+  if (innerWidth < 621) document.getElementById('hz').dataset.rim = '.8';
+  NN.boot();
+  FG.chrome();
+  const GOLD = [[0, '#000000'], [.18, '#120c00'], [.4, '#4a3200'], [.62, '#a87400'], [.8, '#f0b90b'], [.93, '#ffe38a'], [1, '#fff6dc']];
+  const RED = [[0, '#000000'], [.18, '#140202'], [.4, '#5c0907'], [.62, '#b3160f'], [.8, '#ff4a3a'], [.93, '#ffb4a0'], [1, '#fff1ea']];
+  document.querySelectorAll('[data-fgm]').forEach((el) => NN.motif(el, el.dataset.fgm, { ramp: el.hasAttribute('data-red') ? RED : GOLD, gain: .5 }));
+  const $ = (s) => document.querySelector(s);
+  FG.field($('#packets'), $('#hz'), { today: $('#tagToday'), nye: $('#tagNye') });
+
+  const STEPS = [
+    ['Trade', 'Every buy and sell of $FIREGOAT pays 3 % tax.'],
+    ['Fill', 'Flap swaps it to BNB. 90 % goes to the payout wallet.'],
+    ['Split', 'Half of each day becomes the envelope. Half waits for New Year.'],
+    ['Draw', 'At 20:00 Beijing, 8 holders are drawn by bag size.'],
+    ['Pay', 'BNB goes straight to their wallets. Nothing to claim.'],
+    ['除夕', 'On 5 February, 88 holders split the whole New Year pot.'],
+  ];
+  $('#steps').innerHTML = STEPS.map(([n, w], i) => `<li style="--c:${NN.heat(1 - i / (STEPS.length - 1))}"><span class="n">${String(i + 1).padStart(2, '0')}</span><span class="name${i === 5 ? ' zh' : ''}">${n}</span><span class="what">${w}</span></li>`).join('');
+
+  FG.follow($('#fPot'), () => FG.wei(FG.st.pot_now_wei), FG.digits);
+  FG.follow($('#fPaid'), () => FG.wei(FG.st.total_paid_wei), FG.digits);
+  FG.follow($('#fNye'), () => FG.wei(FG.st.nye_now_wei), FG.digits);
+
+  /* countdowns */
+  const tickNext = () => {
+    const due = FG.nextDue(), ms = due - Date.now();
+    $('#nextClock').innerHTML = ms > 0 ? FG.hms(ms).replace(/:/g, '<span class="sep">:</span>') : 'Opening<span class="sep">…</span>';
+    $('#closeDays').textContent = Math.floor(Math.max(0, Date.parse(FG.cfg.cny_at || FGC.cny) - Date.now()) / DAYMS);
+  };
+  tickNext(); setInterval(tickNext, 1000);
+
+  const ringState = { heats: Array(8).fill(.2), groups: 4, per: 2 };
+  NN.ring($('#ring'), () => ringState);
+
+  FG.on(() => {
+    const st = FG.st, cfg = FG.cfg, plan = FG.days();
+    const nx = plan.nextKind;
+    $('#fPotLabel').textContent = nx === 'hourly' ? "in this hour's envelope" : nx === 'nye' ? "in tonight's envelope" : "in today's envelope";
+    $('#nextWhen').textContent = nx === 'hourly' ? 'Next envelope · day one opens one every hour' : nx === 'nye' ? '除夕 · New Year\'s Eve envelope' : 'Next envelope · 20:00 Beijing';
+    $('#nextPot').textContent = FG.bnb(st.pot_now_wei) + ' BNB';
+    $('#nextN').textContent = (nx === 'nye' ? cfg.winners_nye || 88 : cfg.winners_daily || 8) + ' holders';
+    const due = FG.nextDue();
+    $('#nextAt').textContent = `${FG.bj(due)} Beijing · ${FG.local(due)} your time`;
+
+    /* envelopes per day */
+    const rows = plan.days.map((d, i) => ({ d, i })).filter(({ d, i }) => d.bnb > 0 || i === plan.cur).slice(-14);
+    const max = Math.max(.0001, ...rows.map(({ d, i }) => (i === plan.cur ? Math.max(d.bnb, FG.wei(st.pot_now_wei)) : d.bnb)));
+    $('#bars').innerHTML = rows.length ? rows.map(({ d, i }) => {
+      const now = i === plan.cur, v = now ? Math.max(d.bnb, FG.wei(st.pot_now_wei)) : d.bnb;
+      return `<li${now ? ' data-now' : ''}><span class="d">${d.hourly ? 'Day one' : FG.day(d.t)}${now ? ' · now' : ''}</span><span class="track"><i style="width:${(100 * v / max).toFixed(1)}%"></i></span><span class="v">${FG.bnb(v)} BNB</span></li>`;
+    }).join('') : '';
+    $('#barsCap').textContent = FG.live() ? `Every envelope so far · ${FG.draws.filter((d) => d.status === 'paid').length} opened` : 'The first envelope opens one hour after launch';
+
+    /* last winners */
+    const last = [...FG.draws].reverse().find((d) => d.status === 'paid' || d.status === 'signed');
+    if (last) {
+      $('#lastTitle').textContent = `The last envelope · ${FG.drawName(last)}`;
+      $('#lastWins').innerHTML = last.winners.map((w, i) => `<li class="${i === 0 ? 'lucky' : ''}"><span class="n">${String(i + 1).padStart(2, '0')}</span><a class="a" href="${FG.addrUrl(w.addr)}" target="_blank" rel="noopener">${FG.short(w.addr)}</a><span class="amt">${FG.bnb(w.amount)} BNB${i === 0 ? '<span class="badge">LUCKIEST</span>' : ''}</span><a class="tx" href="${FG.txUrl(w.tx)}" target="_blank" rel="noopener">tx ↗</a></li>`).join('');
+      const amts = last.winners.map((w) => FG.wei(w.amount)), mx = Math.max(...amts, 1e-9);
+      ringState.heats = amts.map((a) => .25 + .75 * a / mx);
+      $('#ringCap').textContent = `${FG.bnb(last.envelope_wei)} BNB`;
+      $('#ringCount').textContent = `${last.winners.length} shares · ${FG.drawName(last)}`;
+    }
+    const paid = FG.draws.filter((d) => d.status === 'paid');
+    $('#mOpened').textContent = paid.length;
+    $('#mAll').textContent = FG.st.launch_ts ? FG.schedule(Date.parse(FG.st.launch_ts), Date.parse(cfg.nye_at || FGC.nye)).length : '—';
+    $('#mPaid').textContent = paid.reduce((a, d) => a + d.winners.length, 0);
+    $('#mBest').textContent = FG.bnb(Math.max(0, ...paid.flatMap((d) => d.winners.map((w) => FG.wei(w.amount)))));
+
+    if (cfg.payout) { $('#payoutAddr').textContent = cfg.payout; $('#payoutLink').href = FG.addrUrl(cfg.payout); $('#payoutLink').target = '_blank'; }
+    if (cfg.token) { const ca = $('#ca'); ca.hidden = false; ca.querySelector('.mint').textContent = FG.short(cfg.token); ca.querySelector('.copy').dataset.copy = cfg.token; }
+    const xl = $('#xLink'); if (xl) { if (cfg.x_url) xl.href = cfg.x_url; else xl.hidden = true; }
+  });
+  FG.start();
+}
+</script>
+</body>
+</html>
