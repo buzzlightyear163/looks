@@ -130,6 +130,34 @@
       "demo": "looks/red-packet/demo/",
       "preview": "looks/red-packet/preview.png",
       "added": "2026-12-15"
+    },
+    {
+      "slug": "bullion",
+      "name": "Bullion",
+      "summary": "Fondfaktura i guld på natten: varmt svart, BNB-guld, serif-rubriker och glasrör som fylls med guld när vaulten köper aktier.",
+      "fitsFor": [
+        "bnb",
+        "valv",
+        "aktier",
+        "köpmotor",
+        "korg"
+      ],
+      "reference": "",
+      "fonts": [
+        "Newsreader",
+        "Schibsted Grotesk",
+        "JetBrains Mono"
+      ],
+      "colors": [
+        "#0B0A08",
+        "#15120D",
+        "#F0B90B",
+        "#FFE7A0",
+        "#F5F1E8"
+      ],
+      "demo": "https://mag7-six.vercel.app/?demo",
+      "preview": "looks/bullion/preview.png",
+      "added": "2026-12-15"
     }
   ]
 }
