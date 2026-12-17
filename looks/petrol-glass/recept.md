@@ -1,6 +1,6 @@
 # Recept: Petrol Glass
 
-Byggd för BRIEFED ($BRIEFED, "Your AI, briefed on the trenches."), en MCP-server som ger Claude fem live-verktyg för trenches. Demon i `demo/` är BRIEFED-sajten. Playground på Tools-sidan kör verktygen live mot BRIEFEDs API.
+Byggd för BRIEFED ($BRIEFED, "Your AI, briefed on the trenches."), en MCP-server som ger Claude sju live-verktyg för trenches (find_copies, check_payouts, stock_link, top_holders, coin_snapshot, markup och dev_check). Demon i `demo/` är BRIEFED-sajten. Playground på Tools-sidan kör verktygen live mot BRIEFEDs API.
 
 ## Förebild
 - Länk: ingen sajt. Grunden är Liams Velum-sajt (layout, typsnitt, komponenter). Den mörka två-kolumns-hero:n kom från en skärmdump Liam skickade: en mörk AI-verktygssajt med en "Intelligence session"-ruta full av stat-rutor till höger och verktygskort med mini-grafik under.
@@ -14,13 +14,13 @@ AI-verktyg, MCP-server, checker, terminal, verktyg. Allt där produkten är ett 
 
 ## Första skärmen
 Två kolumner på desktop, en på mobil (texten först, glasrutan under).
-- **Header:** B-märke på petrol-ruta + ordet "briefed" i Bricolage 800, nav (Tools, Developers, Guides, FAQ), sök, CA-pill, aqua "Add to Claude"-knapp. Announce-bar överst ("v1 live").
+- **Header:** B-märke på petrol-ruta + ordet "briefed" i Bricolage 800, nav (Tools, Developers, Guides, Updates, FAQ), sök, X, CA-pill med kopiera, aqua "Add to Claude"-knapp. Announce-bar överst med senaste uppdateringen ("Update · dev_check: what did the dev do? · All updates").
 - **Vänster:** glas-pill ("Claude connector · Built on MCP"), rubrik "Your AI," i Inter Tight 700 + andra raden i Instrument Serif kursiv, en mening i klartext om vad det är, aqua primärknapp + kopiera-URL-pill (svart "MCP"-etikett), tre steg på en rad (1 Copy the link, 2 Paste in Claude, 3 Ask), "Works with"-chips och CA-pill.
 - **Höger:** glasrutan "This is your Claude" med Example-tag och Live-länk. Flikar med frågor överst. Inne i rutan: fråga (bubbla), verktygsrad "BRIEFED · find_copies · Completed · 412 ms", en mening svar, tre stat-rutor i glas, en delad stapel med färgnycklar, och källa i foten. Spelar upp fem scener automatiskt.
 - **Bakgrund:** aurora-fläckar i petrol/aqua bakom glaset och en glödande horisont-båge längst ned som tonar ut.
 
 ## Sektioner
-1. **The toolkit:** "Five tools. *One link.*" och fem glaskort, var och ett med en egen SVG-minigrafik (nätverk av kopior, utbetalningsrader, aktie mot meme-linje, holder-staplar, snapshot-sparkline).
+1. **The toolkit:** "Seven tools. *One link.*" och ett glaskort per verktyg, var och ett med en egen SVG-minigrafik (nätverk av kopior, utbetalningsrader, aktie mot meme-linje, holder-staplar, snapshot-sparkline).
 2. **How it works:** tre glaskort med steg-nummer och en liten mock i varje (URL-pill, Claude-formulär, chattbubbla).
 3. **Guides / Watch it work:** lista med fem frågor till vänster (progress-linje på den aktiva), ett Claude-fönster i glas till höger som spelar chatten med verktygsanrop och rader med staplar.
 4. **Ten tabs, or one question:** två glaskort, utan och med produkten.
@@ -30,7 +30,7 @@ Två kolumner på desktop, en på mobil (texten först, glasrutan under).
 8. **CTA:** centrerad glaspanel "Brief *your AI.*".
 9. **Footer:** mörk, stort genomskinligt ordmärke, "Data from … Not financial advice."
 
-Undersidor: **/tools** (playground med flikar, formulär till vänster, live-resultat som rutor och rader till höger, "Show what Claude receives"), **/developers** (sticky glasmeny, numrerade steg, kodblock med flikar), **/guides**.
+Undersidor: **/tools** (playground med flikar, formulär till vänster, live-resultat som rutor och rader till höger, "Show what Claude receives"), **/developers** (sticky glasmeny, numrerade steg, kodblock med flikar), **/guides**, **/updates** (en logg över vad som har släppts, nyast först, med bild per uppdatering).
 
 ## Typsnitt
 - Rubriker: Inter Tight 700, letter-spacing −0.05em, radavstånd 0.96. Andra raden i Instrument Serif 400 kursiv. Hero `clamp(44px, 4.7vw, 70px)`, 46 px på mobil.
@@ -75,4 +75,4 @@ En kolumn: pill, rubrik på tre rader, mening, full-bredd "Add to Claude", URL-p
 - Inga platta kort utan glas, inga hårda vita kanter, ingen neon.
 
 ## Används i
-- BRIEFED ($BRIEFED), december 2026.
+- BRIEFED ($BRIEFED), december 2026. Demon uppdaterad 17 december till sajten med sju verktyg och Updates-sidan.
