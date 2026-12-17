@@ -158,6 +158,33 @@
       "demo": "https://mag7-eosin.vercel.app/?demo",
       "preview": "looks/bullion/preview.png",
       "added": "2026-12-15"
+    },
+    {
+      "slug": "cosign",
+      "name": "Cosign",
+      "summary": "Kritvitt ritbord med prickigt rutnät, plus-kors och lila räfflat glas. Ett app-fönster som hero, Syne-rubriker och små levande kort i varje ruta.",
+      "fitsFor": [
+        "valv",
+        "säkerhet",
+        "multisig",
+        "infrastruktur"
+      ],
+      "reference": "https://enshrinc.com",
+      "fonts": [
+        "Syne",
+        "Geist",
+        "Geist Mono"
+      ],
+      "colors": [
+        "#FDFDFD",
+        "#0A0A0A",
+        "#7C42FA",
+        "#F3EDFF",
+        "#C4ABFF"
+      ],
+      "demo": "looks/cosign/demo/",
+      "preview": "looks/cosign/preview.png",
+      "added": "2026-12-17"
     }
   ]
 }
