@@ -1,0 +1,19 @@
+/* The scrolling ribbon of original NFTs. Reconstructed from the reference archive.css */
+#archive { height: 158vh; height: 158svh; }
+.archive-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; isolation: isolate; pointer-events: none; background: var(--paper); }
+.archive-copy { position: absolute; top: 50%; left: max(var(--pad), (100vw - 1280px) / 2); transform: translateY(-50%); }
+.archive-copy h2 { font-size: min(6.1vw, 96px); line-height: 0.97; letter-spacing: -0.065em; }
+#archive-space { position: absolute; inset: 0; perspective: clamp(850px, 76vw, 1300px); perspective-origin: 68% 50%; mask-image: linear-gradient(90deg, transparent 28%, #000 54%); }
+#archive-space img { position: absolute; top: 50%; left: 50%; width: min(17vw, 30svh, 270px); aspect-ratio: 1; object-fit: contain; border: 3px solid white; border-radius: 9px; background: white; box-shadow: 0 20px 35px -11px #2525254a, 0 1px 2px #2222; opacity: 0; }
+@media (max-aspect-ratio: 1/1) {
+  #archive { height: 142svh; }
+  #archive-space { inset: 24% 0 0; perspective-origin: center; mask-image: linear-gradient(transparent, #000 16%); }
+  #archive-space img { width: min(32vw, 20svh); }
+  .archive-copy { inset: 8% 0 auto; text-align: center; transform: none; }
+  .archive-copy h2 { font-size: min(12vw, 8svh); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #archive { height: auto; }
+  .archive-sticky { position: relative; height: 82svh; }
+}
+@media (prefers-reduced-motion: reduce) and (max-aspect-ratio: 1/1) { #archive-space { top: 30%; } }

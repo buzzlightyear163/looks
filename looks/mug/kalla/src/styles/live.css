@@ -1,0 +1,78 @@
+/* The live surfaces: the root collection, the running totals, the collections wall and the
+   activity stream, plus the contract-address chip. Reconstructed from the reference live.css */
+#live { padding: clamp(60px, 7vw, 120px) var(--pad) clamp(40px, 5vw, 80px); border-top: 1px solid var(--line); }
+#live > .split { padding: 0 0 clamp(26px, 3vw, 44px); }
+.stat-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.stat { background: var(--paper); padding: 18px 20px; display: flex; flex-direction: column; gap: 4px; }
+.stat strong { font-size: clamp(19px, 2vw, 27px); font-weight: 500; letter-spacing: -0.05em; }
+.stat span { color: var(--muted); font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.04em; }
+.live-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(20px, 2.6vw, 40px); margin-top: clamp(22px, 2.6vw, 38px); align-items: start; }
+.root-card { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 22px; border: 1px solid var(--line); border-radius: 16px; padding: 20px; background: var(--mist); }
+.root-art { width: 150px; height: 150px; border-radius: 12px; background: var(--paper); image-rendering: pixelated; }
+.root-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.root-head h3 { font-size: clamp(20px, 2vw, 26px); }
+.tag { font-size: 12.5px; letter-spacing: 0.02em; color: var(--muted); border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 3px 9px; }
+.root-body .sub { color: var(--muted); margin: 8px 0 14px; font-size: 14px; }
+.root-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px 10px; margin-bottom: 16px; }
+.root-facts dt { color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; }
+.root-facts dd { font-size: 15px; }
+.root-actions .quiet, .coin-by .quiet, .feed-meta span { color: var(--muted); font-size: 13px; }
+.coin-wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; margin-top: clamp(22px, 2.6vw, 38px); }
+.coin-card { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: block; transition: transform 0.35s var(--ease-out), border-color 0.3s; }
+.coin-card:hover { transform: translateY(-3px); border-color: var(--ink); }
+.coin-art { width: 100%; aspect-ratio: 1; display: block; background: var(--mist); image-rendering: pixelated; }
+.coin-body { padding: 12px 13px 14px; display: flex; flex-direction: column; gap: 7px; }
+.coin-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.coin-head strong { font-weight: 500; font-size: 15.5px; letter-spacing: -0.04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.coin-line { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); }
+.coin-by { display: flex; align-items: center; gap: 7px; font-size: 13px; padding-top: 9px; border-top: 1px solid var(--line); }
+.coin-by span:nth-of-type(1) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.coin-by .quiet { margin-left: auto; white-space: nowrap; }
+.pfp { width: 24px; height: 24px; border-radius: 7px; background: var(--mist); flex: none; image-rendering: pixelated; }
+.art-missing { background: var(--mist) url('/assets/brand/mark.svg') center/60% no-repeat; }
+.feed-panel { border: 1px solid var(--line); border-radius: 16px; padding: 6px 18px 10px; max-height: 560px; overflow: auto; }
+.feed-panel > .section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 0 8px; position: sticky; top: 0; background: var(--paper); z-index: 1; }
+.feed { list-style: none; margin: 0; padding: 0; }
+.feed-row { display: flex; gap: 11px; align-items: flex-start; padding: 11px 0; border-top: 1px solid var(--line); }
+.feed-row:first-child { border-top: 0; }
+.feed-root .pfp { outline: 2px solid var(--ink); outline-offset: 1px; }
+.feed-text { min-width: 0; flex: 1; }
+.feed-line { display: flex; flex-wrap: wrap; gap: 5px; align-items: baseline; font-size: 14px; }
+.feed-line strong { font-weight: 500; }
+.feed-line .serial { font-variant-numeric: tabular-nums; }
+.feed-meta { display: flex; gap: 10px; margin-top: 2px; }
+.feed-meta a { font-size: 13px; color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+.up { color: #0b8a3e; }
+.down { color: #c0392b; }
+.site-feed { margin-top: 6px; }
+/* The contract address chip, in the header and again in the footer */
+.ca { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); border-radius: 999px; padding: 5px 7px 5px 10px; font-size: 12.5px; letter-spacing: 0; white-space: nowrap; }
+.ca .ca-label { color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-size: 10.5px; }
+.ca .ca-value { font-variant-numeric: tabular-nums; }
+.ca.empty .ca-value { color: var(--muted); }
+.ca-copy { border: 0; background: var(--ink); color: var(--paper); border-radius: 999px; padding: 3px 9px; font-size: 11.5px; cursor: pointer; }
+.ca-footer { border: 0; padding: 0; gap: 8px; }
+@media (max-width: 1080px) {
+  .stat-row { grid-template-columns: repeat(3, 1fr); }
+  .live-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .stat-row { grid-template-columns: repeat(2, 1fr); }
+  .root-card { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; }
+  .root-art { width: 96px; height: 96px; }
+  .root-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ca .ca-value { max-width: 120px; overflow: hidden; text-overflow: ellipsis; }
+}
+/* Local addition: on narrow phones the header has no room for the chip (the footer shows it in full) */
+@media (max-width: 480px) { .top-actions .ca { display: none; } }
+.wall-wait { grid-column: 1 / -1; color: var(--muted); font-size: 14px; padding: 20px 0; }
+.feed-line .quiet { color: var(--muted); }
+@media (max-width: 560px) {
+  .coin-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .coin-body { padding: 10px 10px 12px; }
+  .coin-head .tag { display: none; }
+  .root-card { grid-template-columns: 92px minmax(0, 1fr); gap: 14px; padding: 14px; }
+  .root-art { width: 92px; height: 92px; }
+  .root-facts { grid-template-columns: auto minmax(0, 1fr); }
+  .root-facts dd { font-size: 14px; }
+}

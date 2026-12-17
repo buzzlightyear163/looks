@@ -7,6 +7,10 @@
     {
       "source": "/looks/cosign/demo/:path((?!assets/).*)",
       "destination": "/looks/cosign/demo/index.html"
+    },
+    {
+      "source": "/looks/mug/demo/:path((?!assets/).*)",
+      "destination": "/looks/mug/demo/index.html"
     }
   ]
 }

@@ -185,6 +185,32 @@
       "demo": "looks/cosign/demo/",
       "preview": "looks/cosign/preview.png",
       "added": "2026-12-17"
+    },
+    {
+      "slug": "mug",
+      "name": "Mug",
+      "summary": "Vitt galleri med regnbågsljus: en solfjäder av pixelporträtt som hero, Helvetica ihop med kursiv Times, en 3D-hall och live-ansikten från pump.fun.",
+      "fitsFor": [
+        "pfp",
+        "holder-vägg",
+        "social",
+        "genererad konst"
+      ],
+      "reference": "https://getimmortal.fun",
+      "fonts": [
+        "Helvetica Neue",
+        "Times New Roman"
+      ],
+      "colors": [
+        "#FFFFFF",
+        "#141416",
+        "#453CFF",
+        "#F279E2",
+        "#FFDA54"
+      ],
+      "demo": "looks/mug/demo/",
+      "preview": "looks/mug/preview.png",
+      "added": "2026-12-17"
     }
   ]
 }

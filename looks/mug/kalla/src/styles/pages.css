@@ -1,0 +1,76 @@
+/* Artwork credits and the NFT gallery tour. Rebuilt from measured screenshots of the reference. */
+
+/* ---- Artwork credits ---- */
+.credits-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 72px 0 48px; }
+.credits-head h1 { font-size: clamp(54px, 5.75vw, 92px); font-weight: 500; line-height: 1; letter-spacing: -0.065em; }
+.credits-head h1 em { letter-spacing: -0.054em; }
+.credits-head p { margin-top: 20px; font-size: 17px; color: var(--muted); }
+.credits-head p a { text-decoration: underline; text-underline-offset: 3px; }
+.credit-grid { list-style: none; padding: 0 0 88px; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 20px; }
+.credit-grid a { display: block; }
+.credit-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; background: var(--mist); transition: transform 0.25s var(--ease-out); }
+.credit-grid h2 { font-size: 18px; font-weight: 500; letter-spacing: -0.04em; line-height: 1.2; margin-top: 13px; }
+.credit-grid p { font-size: 14px; color: var(--muted); margin-top: 3px; }
+.credit-grid .view { display: inline-block; margin-top: 8px; font-size: 14.5px; text-decoration: underline; text-underline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) { .credit-grid a:hover img { transform: translateY(-4px); } }
+
+/* ---- Gallery tour ---- */
+.tour-bar { height: 78px; display: flex; align-items: center; justify-content: space-between; padding: 0 max(5vw, (100vw - 1152px) / 2); }
+.tour-bar .brand { font-size: 23px; }
+.tour-bar .brand img { width: 43px; }
+.tour-bar nav { display: flex; gap: 38px; font-size: 14.5px; }
+.tour-title { text-align: center; padding: 64px 16px 66px; font-size: clamp(56px, min(7.65vw, 13.5svh), 148px); font-weight: 500; line-height: 1; letter-spacing: -0.065em; }
+.tour-title em { letter-spacing: -0.054em; }
+.tour-grid { width: min(calc(100% - 10vw), 1152px); margin-inline: auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px; }
+.tour-grid a { display: block; }
+.tour-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; background: var(--mist); }
+.tour-grid span { display: block; margin-top: 13px; font-size: 16px; letter-spacing: -0.03em; }
+.tour-grid small { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+.tour-closing { text-align: center; padding: 120px 16px 140px; }
+.tour-closing h2 { font-size: clamp(44px, 5.75vw, 92px); font-weight: 400; line-height: 0.96; letter-spacing: -0.065em; margin-bottom: 34px; }
+
+@media (max-width: 900px) {
+  .credit-grid, .tour-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .credits-head { flex-direction: column; align-items: flex-start; padding-top: 48px; }
+}
+@media (max-width: 600px) {
+  .credit-grid, .tour-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
+  .credit-grid h2 { font-size: 16px; }
+  .tour-bar nav { gap: 18px; font-size: 13px; }
+  .tour-title { padding: 44px 16px 48px; font-size: clamp(48px, 13vw, 72px); }
+  .tour-closing { padding: 80px 16px 96px; }
+}
+
+/* ---- Docs (Mug demo) ---- */
+.docs { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); padding: 64px 0 96px; align-items: start; }
+.docs-nav { position: sticky; top: 96px; display: flex; flex-direction: column; gap: 2px; }
+.docs-nav p { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 10px; }
+.docs-nav a { font-size: 15px; padding: 7px 12px; border-radius: 10px; color: var(--muted); letter-spacing: -0.02em; transition: background-color 0.2s, color 0.2s; }
+.docs-nav a:hover { color: var(--ink); }
+.docs-nav a[aria-current] { color: var(--ink); background: var(--mist); }
+.docs-body { max-width: 720px; }
+.docs-body h1 { font-size: clamp(48px, 5vw, 80px); font-weight: 500; line-height: 1; letter-spacing: -0.065em; }
+.docs-lede { margin-top: 16px; font-size: 18px; color: var(--muted); letter-spacing: -0.02em; }
+.docs-body section { padding-top: 56px; scroll-margin-top: 90px; }
+.docs-body h2 { font-size: clamp(28px, 2.6vw, 38px); font-weight: 500; letter-spacing: -0.055em; line-height: 1.05; margin-bottom: 16px; }
+.docs-body h3 { font-size: 18px; font-weight: 500; letter-spacing: -0.03em; margin: 22px 0 6px; }
+.docs-body p, .docs-body li { font-size: 16.5px; line-height: 1.55; letter-spacing: -0.015em; color: #3c3c40; }
+.docs-body p + p { margin-top: 12px; }
+.docs-body ol { padding-left: 22px; display: grid; gap: 8px; }
+.docs-body table { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 15px; }
+.docs-body th, .docs-body td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); }
+.docs-body th { font-weight: 500; color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }
+.docs-ca { margin-top: 20px; }
+.docs-faces { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
+.docs-faces figure { border: 1px solid var(--line); border-radius: 14px; padding: 6px 6px 0; }
+.docs-faces img { width: 100%; display: block; border-radius: 9px; image-rendering: pixelated; }
+.docs-faces figcaption { font-size: 12.5px; padding: 8px 4px 9px; letter-spacing: -0.02em; display: flex; justify-content: space-between; }
+.docs-faces figcaption span { color: var(--muted); }
+.docs-note { border: 1px solid var(--line); background: var(--mist); border-radius: 14px; padding: 14px 16px; margin-top: 16px; }
+@media (max-width: 860px) {
+  .docs { grid-template-columns: minmax(0, 1fr); padding-top: 36px; }
+  .docs-nav { position: static; flex-direction: row; flex-wrap: wrap; gap: 6px; }
+  .docs-nav p { width: 100%; margin-bottom: 2px; }
+  .docs-nav a { border: 1px solid var(--line); padding: 6px 11px; font-size: 13.5px; }
+  .docs-faces { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
