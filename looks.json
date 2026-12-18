@@ -238,6 +238,31 @@
       "demo": "looks/qed/demo/",
       "preview": "looks/qed/preview.png",
       "added": "2026-12-18"
+    },
+    {
+      "slug": "terminal-paper",
+      "name": "Terminal Paper",
+      "summary": "En terminalsession på varmt papper: JetBrains Mono överallt, ett pixelobjekt med lång skugga som hero och ett terminalfönster där rapporten skrivs ut rad för rad. Termkit-systemet från TIDE.",
+      "fitsFor": [
+        "checker",
+        "verktyg",
+        "scanner",
+        "index"
+      ],
+      "reference": "https://tide-pink-two.vercel.app",
+      "fonts": [
+        "JetBrains Mono"
+      ],
+      "colors": [
+        "#F0E7D8",
+        "#F8F3EA",
+        "#2B2A26",
+        "#2F9E4F",
+        "#C9452E"
+      ],
+      "demo": "looks/terminal-paper/demo/",
+      "preview": "looks/terminal-paper/preview.png",
+      "added": "2026-12-18"
     }
   ]
 }
