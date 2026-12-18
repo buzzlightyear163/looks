@@ -60,7 +60,7 @@ Ljust tema, vitt papper.
 En kolumn. Svart band överst (utan länkar), ERDOS 88 px och sloganen, sedan ∎-blocket i full bredd (kant till kant) med siffran och mätaren, sedan den inringade räknaren, grafen och Theorem-rutan. Tabellerna får korta rubriker ("SOL", "Tx") och kan skrollas i sidled.
 
 ## Grafik
-- **Pfp:** en svart ∎-ruta centrerad på vitt (`grafik/pfp.png`). Alternativ med röd pennring runt (`grafik/pfp-alt.png`).
+- **Pfp:** en svart ∎-ruta på vitt med en handritad röd pennring runt (`grafik/pfp.png`). Liam valde den framför den rena ∎-rutan (`grafik/pfp-plain.png`).
 - **Banner:** vitt papper. Liten mono-rad, ERDOS och sloganen uppe till vänster, och den röda kurvan (Lean-bevisen över tid, riktig data) som en Figure till höger. Ingen ∎-ruta och nedre vänstra hörnet är tomt.
 - **Launch-bild:** svart band med LIVE, ERDOS + sloganen, den inringade räknaren, ∎-blocket med siffran och mätaren, och kurvorna i full bredd längst ned. Status Live.
 - **Og-bild:** samma i 1200 × 630.
