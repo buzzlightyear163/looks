@@ -211,6 +211,33 @@
       "demo": "looks/mug/demo/",
       "preview": "looks/mug/preview.png",
       "added": "2026-12-17"
+    },
+    {
+      "slug": "qed",
+      "name": "QED",
+      "summary": "Forskningsartikel som blivit live-terminal: vitt papper, Computer Modern i fet vikt, ett tungt svart ∎-block med live-siffran, rött som rättningspenna, rullande band överst, Figure 1-graf och Theorem-ruta.",
+      "fitsFor": [
+        "räknare",
+        "data-tracker",
+        "checker",
+        "forsknings-meta"
+      ],
+      "reference": "",
+      "fonts": [
+        "CMU Serif",
+        "CMU Typewriter",
+        "KaTeX"
+      ],
+      "colors": [
+        "#FFFFFF",
+        "#101010",
+        "#D3131D",
+        "#6F6F6F",
+        "#FF2A33"
+      ],
+      "demo": "looks/qed/demo/",
+      "preview": "looks/qed/preview.png",
+      "added": "2026-12-18"
     }
   ]
 }
