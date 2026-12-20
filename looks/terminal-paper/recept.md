@@ -71,4 +71,4 @@ Pixelobjektet först (cirka 240 px högt, med skuggan över texten), sedan promp
 
 ## Används i
 - TIDE ($TIDE), första sajten i stilen
-- COMMITTED ($COMMITTED), december 2026: https://committed-theta.vercel.app (repo buzzlightyear163/committed, källfilerna i `src/`)
+- COMMITTED ($COMMITTED), december 2026: https://comitted.fun (repo buzzlightyear163/committed, källfilerna i `src/`)
