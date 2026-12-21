@@ -60,7 +60,7 @@ Ljust tema (termkit `paper`).
 Pixelobjektet först (cirka 240 px högt, med skuggan över texten), sedan prompten utan användarnamnet, rubriken på tre rader (~50 px), brödtext, inbar (bara ▶ i knappen) och chips. Terminalfönstret med rapporten kommer under.
 
 ## Grafik
-- Pfp: pixelobjektet ensamt (här betygsskärmen med "A") på papper med lång skugga, litet nog för cirkeln.
+- Pfp: först pixelobjektet ensamt (betygsskärmen med "A") på papper med lång skugga. Liam ville ha en mer passande pfp och valde (21 dec 2026) en vit glansig keramik-commit-punkt med bock på klargrön botten, eftersom den syns bäst i flödet och inte krockar med bannerns commit-graf. Pfp:n får gärna bryta mot sajtens pixelstil. Den ritas i `grafik/pfp_ceramic.py` i COMMITTED-repot.
 - Banner (pfp-objektet får aldrig synas, nedre vänstra hörnet tomt): prompt-rad och rubrik uppe till vänster, ett brett rutnät av hårda pixelrutor till höger som blir grönare åt höger, med lång skugga.
 - Launch-bild (status alltid Live): rubriken på tre rader till vänster, objektet med riktig data till höger, "Live on pump.fun" med grön lampa.
 
