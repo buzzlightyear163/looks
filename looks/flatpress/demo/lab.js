@@ -1,5 +1,4 @@
 // "Put any coin under the press": live volume and value from DexScreener.
-import {stage,coin,T,H,add,cyl,RED,mat} from './world.js';
 const $=i=>document.getElementById(i), N=(n,o)=>n.toLocaleString('en-US',o);
 const COINS=[['FLAT','sample'],['BONK','DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263'],['WIF','EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm'],['POPCAT','7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr']];
 const SAMPLE={sym:'FLAT',vol:2.4e6,fdv:9.6e6,price:.0096,live:false};
@@ -17,14 +16,20 @@ async function get(ca){
 }
 
 // 3D: the coin at the thickness that is left, inside a clear shell of the full supply
-const cv=$('jar'), {R,S,cam,floor}=stage(cv), c=coin(S); floor.position.y=-.5;
-add(S,cyl(1.75,.5,.12),RED,0,-.25,0);
-const shell=new T.Mesh(new T.CylinderGeometry(1.03,1.03,H,72,1),new T.MeshPhysicalMaterial({color:'#fff6e9',transparent:true,opacity:.2,roughness:.1,depthWrite:false})); shell.position.y=H/2; S.add(shell);
-const rim=new T.Mesh(new T.TorusGeometry(1.03,.012,8,96),mat('#fff6e9')); rim.rotation.x=Math.PI/2; rim.position.y=H; S.add(rim);
-let h=H, aim=H, raf=0; const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const draw=()=>{raf=0; h=calm||Math.abs(aim-h)<.002?aim:h+(aim-h)*.14; c.squash(Math.max(h,.02),false); R.render(S,cam); if(h!==aim)raf=requestAnimationFrame(draw)};
-const redraw=()=>{raf||=requestAnimationFrame(draw)};
-new ResizeObserver(()=>{const w=cv.clientWidth,k=cv.clientHeight;R.setSize(w,k,false);cam.aspect=w/k;cam.position.set(-3.6,5,9.6);cam.lookAt(0,.28,0);cam.updateProjectionMatrix();redraw()}).observe(cv);
+// (the numbers work without it, for browsers that have no WebGL)
+const cv=$('jar'), calm=matchMedia('(prefers-reduced-motion:reduce)').matches; let c=null, left=1, redraw=()=>{};
+import('./world.js').then(({stage,coin,T,H,add,cyl,RED,mat})=>{
+ const {R,S,cam,floor}=stage(cv); floor.position.y=-.5; c=coin(S);
+ add(S,cyl(1.75,.5,.12),RED,0,-.25,0);
+ const shell=new T.Mesh(new T.CylinderGeometry(1.03,1.03,H,72,1),new T.MeshPhysicalMaterial({color:'#fff6e9',transparent:true,opacity:.2,roughness:.1,depthWrite:false})); shell.position.y=H/2; S.add(shell);
+ const rim=new T.Mesh(new T.TorusGeometry(1.03,.012,8,96),mat('#fff6e9')); rim.rotation.x=Math.PI/2; rim.position.y=H; S.add(rim);
+ let k=1, raf=0;
+ const draw=()=>{raf=0; k=calm||Math.abs(left-k)<.002?left:k+(left-k)*.14; c.squash(Math.max(k*H,.02),false); R.render(S,cam); if(k!==left)raf=requestAnimationFrame(draw)};
+ redraw=()=>{raf||=requestAnimationFrame(draw)};
+ new ResizeObserver(()=>{const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.position.set(-3.6,5,9.6);cam.lookAt(0,.28,0);cam.updateProjectionMatrix();redraw()}).observe(cv);
+ document.fonts.load('800 100px Archivo').catch(()=>{}).finally(()=>{if(data)c.engrave(data.sym,true);redraw()});
+ window.lab={draw:()=>{k=left;draw()}};
+}).catch(()=>{cv.classList.add('still')});
 
 function show(){
  $('feeV').textContent=N(+$('fee').value,{minimumFractionDigits:2})+'%';
@@ -35,7 +40,7 @@ function show(){
  b.textContent=pct(gone); $('say').replaceChildren(b,` of $${data.sym} flat in ${PERIOD.find(p=>p[0]===days)[1]}.`);
  $('facts').replaceChildren(...[['24h volume',usd(data.vol)],['Full value',usd(data.fdv)],['Fees a day',usd(day)],['Price',usd(data.price)]].map(([k,v])=>{const d=document.createElement('div'),t=document.createElement('dt'),e=document.createElement('dd');t.textContent=k;e.textContent=v;d.append(t,e);return d}));
  $('src').textContent=data.live?'Live from DexScreener. Assumes volume and price stay where they are now, and that every fee goes to the press.':cur==='sample'?'Sample numbers for the demo coin. Pick another coin for live ones.':'Live prices can’t load here, so these are the sample numbers for $FLAT.';
- aim=H*(1-gone/100); c.engrave(data.sym); redraw();
+ left=1-gone/100; c?.engrave(data.sym); redraw();
 }
 async function load(ca,quiet){
  const me=++run; cur=ca; if(!quiet){$('say').textContent='Loading the coin.';show0()}
@@ -50,7 +55,5 @@ $('chips').append(...COINS.map(([s,a])=>button('$'+s,()=>{$('addr').value='';loa
 $('days').append(...PERIOD.map(([n,t])=>button(t,()=>{days=n;show()})));
 $('fee').addEventListener('input',show);
 $('cf').addEventListener('submit',e=>{e.preventDefault();const v=$('addr').value.trim();if(/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(v))load(v);else{run++;data=null;$('facts').replaceChildren();$('src').textContent='';$('say').textContent='That doesn’t look like a Solana address.'}});
-document.fonts.load('800 100px Archivo').catch(()=>{}).finally(()=>{if(data)c.engrave(data.sym,true);redraw()});
 load(cur); let vis=false; new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
 setInterval(()=>{if(vis&&!document.hidden&&data?.live)load(cur,true)},30000);
-window.lab={draw:()=>{h=aim;draw()}};

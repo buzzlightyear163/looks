@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Flatpress grafik</title>
-<!-- Draws every picture of the look. Open with #pfp #banner #launch #og #steps #stack through a local server. -->
+<!-- Draws every picture of the look. Open with #pfp #banner #launch #og #poster #steps #stack through a local server. -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
 <style>
 *{box-sizing:border-box}body{margin:0;font:500 26px/1.35 Archivo,Arial,sans-serif;color:#2a0802}
@@ -14,7 +14,7 @@ p{position:absolute;margin:0}
 <script type="module">
 import {T,stage,coin,belt,press,gauge,add,box,cyl,RED,DEEP,STEEL,COIN,H,FLAT,GAP} from '../demo/world.js';
 const kind=location.hash.slice(1)||'launch', b=document.getElementById('b');
-const [W,HH,bg]={pfp:[1000,1000,'#ff5631'],banner:[1500,500,'#ffd550'],launch:[1600,900,'#ff5631'],og:[1200,630,'#ff5631'],steps:[2400,860,''],stack:[1400,1200,'']}[kind];
+const [W,HH,bg]={pfp:[1000,1000,'#ff5631'],banner:[1500,500,'#ffd550'],launch:[1600,900,'#ff5631'],og:[1200,630,'#ff5631'],poster:[1600,1000,''],steps:[2400,860,''],stack:[1400,1200,'']}[kind];
 Object.assign(b.style,{width:W+'px',height:HH+'px',background:bg});
 await document.fonts.load('800 100px Archivo');
 const {R,S,cam,floor}=stage(document.getElementById('c'),{ratio:1,...(kind==='banner'?{shadow:'#b06a00'}:kind==='steps'?{shadow:'#8a3a1a',depth:.26}:{})});
@@ -33,11 +33,11 @@ if(kind==='banner'){
  view(0,0,18,0,0,0,18); cam.setViewOffset(W,HH,-W*.31,-HH*.17,W,HH); cam.updateProjectionMatrix();
  b.insertAdjacentHTML('beforeend','<h1 style="left:84px;top:54px;font-size:100px"><span>Every fee</span><span class="sq">flattens</span></h1><h1 style="left:392px;top:262px;font-size:100px">the supply.</h1>');
 }
-if(kind==='launch'||kind==='og'){
+if(['launch','og','poster'].includes(kind)){
  const k=W/1600; belt(S); const P=press(S); P.setName('FLAT'); P.setDie(FLAT);
  for(let i=-5;i<4;i++){const c=coin(S);c.engrave('FLAT');c.squash(i<0?H:FLAT);c.g.position.x=i*GAP} crumbs(S,30,1.7,.1);
  const y=-.42,e=.4,d=29; view(Math.sin(y)*Math.cos(e)*d,Math.sin(e)*d+2.5,Math.cos(y)*Math.cos(e)*d,0,2.5,0); cam.setViewOffset(W,HH,-W*.21,-HH*.035,W,HH); cam.updateProjectionMatrix();
- b.insertAdjacentHTML('beforeend',`<div class="logo" style="left:${70*k}px;top:${58*k}px;font-size:${38*k}px">${logo}</div>
+ if(kind!=='poster')b.insertAdjacentHTML('beforeend',`<div class="logo" style="left:${70*k}px;top:${58*k}px;font-size:${38*k}px">${logo}</div>
  <h1 style="left:${66*k}px;top:${178*k}px;font-size:${116*k}px"><span>Every fee</span><span class="sq">flattens</span><span>the supply.</span></h1>
  <p style="left:${70*k}px;top:${528*k}px;font-size:${28*k}px;width:${570*k}px">Creator fees buy coins off the market, and the press burns them.</p>
  <div class="live" style="left:${70*k}px;top:${634*k}px;font-size:${25*k}px"><i></i>Live on pump.fun</div>`);

@@ -52,3 +52,4 @@ if($('tick').value)rename($('tick').value.toUpperCase());
 let seen=true,last=0; new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(hero);
 R.setAnimationLoop(n=>{const dt=Math.min((n-last)/1000,.04);last=n;if(seen)tick(dt)});
 window.look11={tick,stop:()=>R.setAnimationLoop(null),get phase(){return phase}};
+hero.classList.remove('still');

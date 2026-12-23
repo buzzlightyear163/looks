@@ -46,6 +46,7 @@ Ett fast tema. En färg per sektion, ut till kanterna.
 - **world.js:** alla 3D-delar: `stage`, `coin`, `belt`, `press`, `gauge`. Återanvänds på sajten och i grafiken.
 - **press.js:** pressens cykel (vänta, smäll, håll, lyft, bandet flyttas).
 - **lab.js:** live-data och myntet som blir tunnare.
+- **Stillbild:** `poster.webp` visas i heron om webbläsaren saknar 3D. Coin-testaren fungerar ändå.
 
 ## Rörelse
 Pressen slår av sig själv ungefär var tredje sekund, eller direkt när någon trycker. Vid smällen trycks ordet "flattens" ihop, visaren går till rött och smulor flyger. Allt står still för den som har valt mindre rörelse, men knappen fungerar.
@@ -54,7 +55,7 @@ Pressen slår av sig själv ungefär var tredje sekund, eller direkt när någon
 Rubrik, mening och ticker-fält överst, pressen i nedre halvan med namnskylten mitt i bild. Headern visar märke, Copy och Buy. Under 820 px flyttas kameran, inte objektet.
 
 ## Grafik
-`kalla/grafik.html` ritar allt (öppna via en lokal server med `#pfp`, `#banner`, `#launch`, `#og`, `#steps` eller `#stack`).
+`kalla/grafik.html` ritar allt (öppna via en lokal server med `#pfp`, `#banner`, `#launch`, `#og`, `#poster`, `#steps` eller `#stack`).
 - **Pfp:** ett tjockt gult mynt som kläms mellan pressens två plattor, på tomat.
 - **Banner:** gul botten med rubriken och en jättestor tryckmätare till höger. Varken press eller mynt syns, och nedre vänstra hörnet är tomt.
 - **Launch-bild:** första skärmen mitt i smällen, med "Live on pump.fun".
