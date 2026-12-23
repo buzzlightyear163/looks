@@ -263,6 +263,31 @@
       "demo": "looks/terminal-paper/demo/",
       "preview": "looks/terminal-paper/preview.png",
       "added": "2026-12-18"
+    },
+    {
+      "slug": "flatpress",
+      "name": "Flatpress",
+      "summary": "En leksaksfabrik i en enda färg: en stor 3D-press i tomatrött plattar till tjocka gula coins på ett rullande band. Skriv en ticker så hamnar den under pressen.",
+      "fitsFor": [
+        "burn",
+        "köpmotor",
+        "utbetalning",
+        "launchpad"
+      ],
+      "reference": "https://mineai.fun",
+      "fonts": [
+        "Archivo"
+      ],
+      "colors": [
+        "#FF5631",
+        "#FFD550",
+        "#FFF6E9",
+        "#2A0802",
+        "#C92C0C"
+      ],
+      "demo": "looks/flatpress/demo/",
+      "preview": "looks/flatpress/preview.png",
+      "added": "2026-12-23"
     }
   ]
 }

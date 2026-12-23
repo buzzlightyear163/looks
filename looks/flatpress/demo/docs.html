@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flatpress docs</title>
+<meta name="claude:search" content="Documentation page for Flatpress, a made-up coin whose creator fees buy coins back and burn them. Covers the press run, fees, how to check a burn, limits and words. Yellow side menu, cream page, heavy wide type.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>
+:root{color-scheme:light;--ink:#2a0802;--butter:#ffd550}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:90px}
+body{margin:0;background:#fff6e9;color:var(--ink);font:450 17px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:3px}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+header{position:sticky;top:0;z-index:2;background:#ff5631;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px max(4.2vw,20px)}
+.logo{display:flex;align-items:center;gap:11px;font-weight:750;font-size:21px;font-stretch:112%;letter-spacing:-.03em;text-decoration:none;min-height:44px}.logo svg{width:32px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:12px;background:var(--ink);color:#fff6e9;font-weight:700;text-decoration:none}
+.wrap{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr)}
+aside{background:var(--butter);padding:40px 24px 40px max(4.2vw,20px)}
+aside nav{position:sticky;top:108px;display:grid}aside a{padding:9px 0;font-weight:700;font-size:18px;text-decoration:none}aside a:hover{text-decoration:underline;text-decoration-thickness:2px}
+main{padding:clamp(36px,5vw,76px) clamp(20px,6vw,110px) 90px;max-width:940px}
+h1{margin:0 0 20px;font-size:clamp(40px,5vw,72px);line-height:.96;font-weight:760;font-stretch:104%;letter-spacing:-.045em}
+h2{margin:clamp(48px,6vw,76px) 0 14px;font-size:clamp(27px,2.6vw,38px);line-height:1.05;font-weight:760;letter-spacing:-.035em}
+p{max-width:40em;margin:0 0 16px}.lead{font-size:21px;line-height:1.45;font-weight:500}
+ol li{padding:5px 0;max-width:38em}
+table{width:100%;border-collapse:collapse;margin:20px 0 24px}th,td{text-align:left;vertical-align:top;padding:13px 16px 13px 0;border-top:2px solid var(--ink)}tr:last-child>*{border-bottom:2px solid var(--ink)}th{font-weight:750;width:34%}
+.sum{background:var(--ink);color:#fff0e2;border-radius:18px;padding:24px 26px;font-size:clamp(18px,2vw,23px);font-weight:700;line-height:1.35}.sum b{color:var(--butter)}
+footer{background:var(--ink);color:#fff0e2;padding:28px max(4.2vw,20px);font-size:15px}
+@media (max-width:800px){html{scroll-padding-top:140px}.wrap{grid-template-columns:minmax(0,1fr)}aside{position:sticky;top:68px;z-index:1;padding:0}aside nav{position:static;display:flex;gap:22px;overflow-x:auto;padding:2px 20px}aside a{flex:none;font-size:16px;line-height:26px}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html"><svg viewBox="0 0 34 30" aria-hidden="true"><path fill="#2a0802" d="M13 0h8v9h9a2 2 0 0 1 2 2v5H2v-5a2 2 0 0 1 2-2h9z"/><rect y="22" width="34" height="8" rx="4" fill="#ffd550"/></svg>Flatpress</a><a class="btn" href="index.html#buy">Buy $FLAT</a></header>
+<div class="wrap">
+<aside><nav aria-label="Docs"><a href="#start">What it is</a><a href="#run">The press run</a><a href="#fees">Fees</a><a href="#check">Check a burn</a><a href="#maths">The maths</a><a href="#limits">Limits</a></nav></aside>
+<main>
+<h1 id="start">How the press works</h1>
+<p class="lead">Flatpress is a coin on pump.fun with one job: turn its own creator fees into burned supply.</p>
+<p>The creator fee of $FLAT goes to a wallet called the press wallet. A small program watches that wallet, spends the SOL on $FLAT and burns what it bought. Nobody has to stake, lock or claim anything.</p>
+<h2 id="run">The press run</h2>
+<p>The program wakes up every 30 minutes and does the same four things each time.</p>
+<ol><li>It claims the creator fees that have built up since the last run.</li><li>It checks the balance. Below 0.5 SOL it goes back to sleep.</li><li>It buys $FLAT at market price, in pieces if the order would move the price too much.</li><li>It burns every coin it bought and writes a line in the press log.</li></ol>
+<h2 id="fees">Fees</h2>
+<table><tr><th>Creator fee</th><td>Set by pump.fun and paid in SOL on every trade. It can change with the size of the coin.</td></tr><tr><th>To the press</th><td>All of it, minus the network cost of the buy and the burn.</td></tr><tr><th>To the team</th><td>Nothing.</td></tr><tr><th>Extra tax</th><td>None. $FLAT is a plain pump.fun coin.</td></tr></table>
+<h2 id="check">Check a burn yourself</h2>
+<ol><li>Open the press log on the front page and pick a run.</li><li>Open its burn transaction on Solscan or Solana Explorer.</li><li>Look for the burn instruction and compare the amount with the log.</li><li>Open the coin’s page and see that total supply went down by the same number.</li></ol>
+<h2 id="maths">The maths on the front page</h2>
+<p>“Put any coin under the press” uses live volume and value from DexScreener.</p>
+<p class="sum"><b>Share flattened</b> = 24h volume × creator fee × days ÷ full value</p>
+<p>It assumes that volume and price stay where they are. Real buys push the price up and make each SOL flatten a little less, so read the answer as a rough size and not a forecast.</p>
+<h2 id="limits">Limits</h2>
+<p>The press only runs on trading. If nobody trades there is nothing to burn. A burn also doesn’t protect the price: holders can sell more than the press buys at any time.</p>
+</main>
+</div>
+<footer>Flatpress is a made-up coin for a design demo. Nothing here is for sale.</footer>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Flatpress grafik</title>
+<!-- Draws every picture of the look. Open with #pfp #banner #launch #og #steps #stack through a local server. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;font:500 26px/1.35 Archivo,Arial,sans-serif;color:#2a0802}
+#b{position:relative;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%}
+h1{position:absolute;margin:0;font-weight:760;font-stretch:104%;letter-spacing:-.045em;line-height:.94;white-space:nowrap}h1 span{display:block}
+.sq{transform:scale(1.13,.6);transform-origin:0 86%;width:max-content}
+.logo{position:absolute;display:flex;align-items:center;gap:.5em;font-weight:750;font-stretch:112%;letter-spacing:-.03em}.logo svg{height:1.35em}
+.live{position:absolute;display:flex;align-items:center;gap:.55em;font-weight:700;background:#2a0802;color:#fff6e9;border-radius:.6em;padding:.55em 1em}.live i{width:.55em;height:.55em;border-radius:50%;background:#ffd550}
+p{position:absolute;margin:0}
+</style></head><body><div id="b"><canvas id="c"></canvas></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"}}</script>
+<script type="module">
+import {T,stage,coin,belt,press,gauge,add,box,cyl,RED,DEEP,STEEL,COIN,H,FLAT,GAP} from '../demo/world.js';
+const kind=location.hash.slice(1)||'launch', b=document.getElementById('b');
+const [W,HH,bg]={pfp:[1000,1000,'#ff5631'],banner:[1500,500,'#ffd550'],launch:[1600,900,'#ff5631'],og:[1200,630,'#ff5631'],steps:[2400,860,''],stack:[1400,1200,'']}[kind];
+Object.assign(b.style,{width:W+'px',height:HH+'px',background:bg});
+await document.fonts.load('800 100px Archivo');
+const {R,S,cam,floor}=stage(document.getElementById('c'),{ratio:1,...(kind==='banner'?{shadow:'#b06a00'}:kind==='steps'?{shadow:'#8a3a1a',depth:.26}:{})});
+R.setSize(W,HH,false); cam.aspect=W/HH;
+const view=(x,y,z,lx,ly,lz,fov=20)=>{cam.fov=fov;cam.position.set(x,y,z);cam.lookAt(lx,ly,lz);cam.updateProjectionMatrix()};
+const logo='<svg viewBox="0 0 34 30"><path fill="#2a0802" d="M13 0h8v9h9a2 2 0 0 1 2 2v5H2v-5a2 2 0 0 1 2-2h9z"/><rect y="22" width="34" height="8" rx="4" fill="#ffd550"/></svg>Flatpress';
+const rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(7);
+const crumbs=(p,n,r,y)=>{for(let i=0;i<n;i++){const a=i/n*6.283+rnd()*.2,d=r+rnd()*.55,m=add(p,new T.IcosahedronGeometry(.07+rnd()*.08,0),COIN,Math.cos(a)*d,y+rnd()*.8,Math.sin(a)*d);m.rotation.set(rnd()*3,rnd()*3,0)}};
+if(kind==='pfp'){
+ floor.visible=false; const c=coin(S); c.engrave(''); c.squash(1.12); c.g.scale.x=c.g.scale.z=1.7;
+ add(S,cyl(2.5,1.4,.2),DEEP,0,-.7,0); const d=add(S,cyl(2.16,.72,.18),STEEL,0,1.48,0), r=add(S,cyl(.95,5,.05),STEEL,0,4.1,0); d.castShadow=r.castShadow=false;
+ view(-2.4,3.6,11.5,0,.62,0,22);
+}
+if(kind==='banner'){
+ floor.visible=false; const g=gauge(S,0,0,0,2.9); g.g.rotation.set(-.12,-.38,0); g.set(.93);
+ view(0,0,18,0,0,0,18); cam.setViewOffset(W,HH,-W*.31,-HH*.17,W,HH); cam.updateProjectionMatrix();
+ b.insertAdjacentHTML('beforeend','<h1 style="left:84px;top:54px;font-size:100px"><span>Every fee</span><span class="sq">flattens</span></h1><h1 style="left:392px;top:262px;font-size:100px">the supply.</h1>');
+}
+if(kind==='launch'||kind==='og'){
+ const k=W/1600; belt(S); const P=press(S); P.setName('FLAT'); P.setDie(FLAT);
+ for(let i=-5;i<4;i++){const c=coin(S);c.engrave('FLAT');c.squash(i<0?H:FLAT);c.g.position.x=i*GAP} crumbs(S,30,1.7,.1);
+ const y=-.42,e=.4,d=29; view(Math.sin(y)*Math.cos(e)*d,Math.sin(e)*d+2.5,Math.cos(y)*Math.cos(e)*d,0,2.5,0); cam.setViewOffset(W,HH,-W*.21,-HH*.035,W,HH); cam.updateProjectionMatrix();
+ b.insertAdjacentHTML('beforeend',`<div class="logo" style="left:${70*k}px;top:${58*k}px;font-size:${38*k}px">${logo}</div>
+ <h1 style="left:${66*k}px;top:${178*k}px;font-size:${116*k}px"><span>Every fee</span><span class="sq">flattens</span><span>the supply.</span></h1>
+ <p style="left:${70*k}px;top:${528*k}px;font-size:${28*k}px;width:${570*k}px">Creator fees buy coins off the market, and the press burns them.</p>
+ <div class="live" style="left:${70*k}px;top:${634*k}px;font-size:${25*k}px"><i></i>Live on pump.fun</div>`);
+}
+if(kind==='steps'){
+ floor.position.y=0; const at=(x,s)=>{const g=new T.Group();g.position.set(x,0,.0);g.scale.setScalar(s);S.add(g);return g};
+ const a=at(-10.2,1); const chips=[[0,0,0],[1.7,0,.5],[-1.5,0,.9],[.4,0,1.9],[.3,.42,.2],[1.5,.42,.9],[-.9,.42,.8],[.4,.84,.7]];
+ chips.forEach(([x,y,z])=>add(a,cyl(.82,.4,.1),STEEL,x,y+.2,z));
+ const c=coin(at(-1.2,1.95)); c.engrave('FLAT');
+ const pg=at(8.6,.86); pg.position.y=1.29; const P=press(pg); P.setName('FLAT'); P.setDie(FLAT); const f=coin(pg); f.engrave('FLAT'); f.squash(FLAT); crumbs(pg,20,1.7,0); add(pg,box(4.5,.3,4,.12),DEEP,0,-.16,.4);
+ view(-6,15,48,-.1,3.1,0,11);
+}
+if(kind==='stack'){
+ floor.position.y=0; for(let i=0;i<17;i++){const c=coin(S);c.engrave('FLAT');c.squash(FLAT);c.g.position.set(-1+(rnd()-.5)*.22,i*.175,(rnd()-.5)*.2);c.g.rotation.y=rnd()*.5-.25}
+ const c=coin(S);c.engrave('FLAT');c.g.position.set(1.5,0,1.1);c.g.rotation.y=-.12;
+ view(-3.2,6.2,12.6,.05,1.3,0,23);
+}
+R.render(S,cam); document.title='ready';
+window.png=()=>{R.render(S,cam);return R.domElement.toDataURL('image/png')};
+</script></body></html>
